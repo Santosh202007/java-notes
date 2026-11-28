@@ -7,7 +7,6 @@
 Before OOP, programs were written as a collection of functions. As applications grew larger, this became difficult to manage.
 
 OOP solves these problems by promoting:
-in the rthe sumbncton the mian vector/,<int int mp;>
 - Modularity
 - Reusability
 - Scalability
