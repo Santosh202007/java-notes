@@ -12297,8 +12297,6 @@ Valid
 
 Because `display()` is a method.
 
-You cannot use `@MyAnnotation` on a class or variable with this target.
-
 |ElementType|Where annotation can be applied|
 |---|---|
 |`TYPE`|Classes, interfaces, enums, annotation types|
