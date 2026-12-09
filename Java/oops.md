@@ -11924,3 +11924,135 @@ enum PaymentStatus {
 
 
 ### **Can each enum constant have different behavior
+
+```
+enum PaymentStatus {
+
+    PENDING("Payment is waiting"),
+    SUCCESS("Payment completed"),
+    FAILED("Payment failed");
+
+    private String message;
+
+    PaymentStatus(String message) {
+        this.message = message;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+}
+```
+
+Usage:
+
+```
+public class Main {
+    public static void main(String[] args) {
+
+        PaymentStatus status = PaymentStatus.SUCCESS;
+
+        System.out.println(status);
+        System.out.println(status.getMessage());
+    }
+}
+```
+
+Output:
+
+```
+SUCCESS
+Payment completed
+```
+
+What's happening?
+
+1. `PENDING`, `SUCCESS`, and `FAILED` are Enum constants.
+2. Each constant is an object of `PaymentStatus`.
+3. Each constant passes an argument to the Enum constructor.
+4. The constructor initializes the instance variable for that particular constant.
+5. We use `getMessage()` to retrieve that object's message.
+
+**Important:** Enum constructors cannot be public or protected. They are effectively private, and you cannot instantiate Enum constants yourself.
+### **Can each enum constant have different behavior?**
+
+Yes
+```
+enum Operation {
+
+    ADD {
+        public int calculate(int a, int b) {
+            return a + b;
+        }
+    },
+
+    SUBTRACT {
+        public int calculate(int a, int b) {
+            return a - b;
+        }
+    },
+
+    MULTIPLY {
+        public int calculate(int a, int b) {
+            return a * b;
+        }
+    };
+
+    public abstract int calculate(int a, int b);
+}
+```
+
+```
+public class Main {
+    public static void main(String[] args) {
+
+        System.out.println(Operation.ADD.calculate(10, 5));
+        System.out.println(Operation.SUBTRACT.calculate(10, 5));
+        System.out.println(Operation.MULTIPLY.calculate(10, 5));
+    }
+}
+```
+
+### Enum implementing interface
+
+```
+interface Printable {
+    void print();
+}
+
+enum Status implements Printable {
+
+    ACTIVE,
+    INACTIVE;
+
+    @Override
+    public void print() {
+        System.out.println(this);
+    }
+}
+```
+
+```
+Status s = Status.ACTIVE;
+s.print();
+```
+
+Output:
+
+```
+ACTIVE
+```
+
+### Enums Vs Consonants
+
+```
+|Feature|`static final` constants|Enum|
+|---|---|---|
+|Fixed values|Yes|Yes|
+|Type safety|Depends on declared type|Strongly typed|
+|Can have methods|Yes, through containing class|Yes|
+|Can have constructors|Containing class can|Yes, restricted|
+|Predefined instances|Not necessarily|Yes|
+|Switch support|Depends on constant type|Yes|
+```
+
