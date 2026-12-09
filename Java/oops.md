@@ -11763,4 +11763,74 @@ System.out.println(Season.RAINY.ordinal());  // 2
 
 **Interview warning:** Avoid using `ordinal()` as a permanent identifier or storing it in a database. Changing the declaration order changes the ordinal values.
 
-`name()`
+#### `name()`,getclass(),getSimpleName()
+Returns the exact declared name of the Enum constant.
+
+```
+enum Season {
+    SUMMER, WINTER, SPRING, AUTUMN
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Season s = Season.SUMMER;
+
+        String result = s.name();
+
+        System.out.println(result);
+        System.out.println(result.getClass().getSimpleName());
+    }
+}
+```
+
+**Output:**
+
+```
+SUMMER
+String
+```
+### **What's happening?**
+
+- `s` refers to the Enum constant `Season.SUMMER`.
+    
+- `s.name()` returns `"SUMMER"` as a String.
+    
+- It returns the exact name declared in the Enum.
+
+|`name()`|`toString()`|
+|---|---|
+|Returns the exact declared enum name.|Returns the string representation.|
+|Cannot be overridden.|Can be overridden.|
+|Always preserves the original constant name.|Can return a customized representation.|
+
+
+For example:
+
+```
+enum Season {
+    SUMMER;
+
+    @Override
+    public String toString() {
+        return "Summer Season";
+    }
+}
+```
+
+```
+Season s = Season.SUMMER;
+
+System.out.println(s.name());
+System.out.println(s.toString());
+```
+
+Output:
+
+```
+SUMMER
+Summer Season
+```
+
+
+
