@@ -12262,6 +12262,52 @@ import java.lang.annotation.*;
 }
 ```
 
-This annotation can b
+This annotation can be applied to the methods
 
+**Step 1:** `@interface MyAnnotation`
 
+```
+@interface MyAnnotation {
+}
+```
+
+This declares a custom annotation named `MyAnnotation`.
+
+**Step 2:** `@Target`
+
+```
+@Target(ElementType.METHOD)
+```
+
+This specifies that `MyAnnotation` can only be applied to methods.
+
+**Step 3: Using the annotation**
+
+```
+class Student {
+
+    @MyAnnotation
+    public void display() {
+        System.out.println("Hello");
+    }
+}
+```
+
+Valid
+
+Because `display()` is a method.
+
+You cannot use `@MyAnnotation` on a class or variable with this target.
+
+|ElementType|Where annotation can be applied|
+|---|---|
+|`TYPE`|Classes, interfaces, enums, annotation types|
+|`METHOD`|Methods|
+|`FIELD`|Instance and static fields|
+|`CONSTRUCTOR`|Constructors|
+|`PARAMETER`|Method or constructor parameters|
+|`LOCAL_VARIABLE`|Local variables|
+|`ANNOTATION_TYPE`|Other annotation declarations|
+|`PACKAGE`|Packages|
+|`TYPE_PARAMETER`|Generic type parameters|
+|`TYPE_USE`|Uses of types|
