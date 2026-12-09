@@ -12079,3 +12079,152 @@ An **annotation is metadata that provides additional information about Java code
 
 It does not directly change the business logic of your program. Instead, it gives information to the compiler, development tools, or frameworks that can inspect and process it.
 
+Example:
+
+```
+@Override
+public void display() {
+    System.out.println("Hello");
+}
+```
+
+Here, `@Override` tells the compiler:
+
+"This method is intended to override a method inherited from a parent class."
+
+If you accidentally write the wrong method signature, the compiler catches it.
+
+```
+class Animal {
+    void sound() {
+        System.out.println("Animal sound");
+    }
+}
+
+class Dog extends Animal {
+
+    @Override
+    void sounds() {  // Compilation error
+        System.out.println("Bark");
+    }
+}
+```
+
+Without `@Override`, Java would treat `sounds()` as a new method instead of warning you that you failed to override `sound()`.
+
+**The key idea:** Annotations attach metadata to code, and some other mechanism can use that metadata.
+## Types of annotations
+
+**Java annotations**
+
+```
+1. Built-in annotations**
+
+Provided by Java itself.
+Examples: @Override, @Deprecated, @SuppressWarnings
+
+2. Meta-annotations**
+
+Annotations used to define or configure other annotations.
+Examples: @Target, @Retention,@Documented,@Inherited
+
+3. Custom annotations**
+
+Annotations that developers create themselves.
+Example: @MyAnnotation
+```
+
+### Built in
+
+#### **A.** `@Override`
+
+Indicates that a method is intended to override a superclass method or implement an interface method.
+
+```
+class Parent {
+    void show() {
+        System.out.println("Parent");
+    }
+}
+
+class Child extends Parent {
+
+    @Override
+    void show() {
+        System.out.println("Child");
+    }
+}
+```
+
+Important:
+
+- It is optional.
+- It helps catch accidental method-signature mistakes.
+- It does not itself perform overriding; Java's inheritance and method-dispatch rules do that.
+
+
+#### **B.** `@Deprecated`
+
+Marks an API as outdated or discouraged for use.
+
+```
+class Calculator {
+
+    @Deprecated
+    void oldMethod() {
+        System.out.println("Old implementation");
+    }
+
+    void newMethod() {
+        System.out.println("New implementation");
+    }
+}
+```
+
+If another class calls `oldMethod()`, the compiler or IDE can display a deprecation warning.
+
+You can also provide a reason and replacement:
+
+```
+@Deprecated(since = "2.0", forRemoval = true)
+void oldMethod() {
+    // Old code
+}
+```
+
+- `since` specifies when it was deprecated.
+- `forRemoval` indicates whether it is intended to be removed in a future release.
+
+#### `@SuppressWarnings`
+
+Tells the compiler to suppress specified warnings in a particular scope.
+
+```
+import java.util.ArrayList;
+
+class Main {
+
+    @SuppressWarnings("unchecked")
+    public static void main(String[] args) {
+
+        ArrayList list = new ArrayList();
+
+        list.add("Java");
+
+        ArrayList<String> names = list;
+    }
+}
+```
+
+Here, the unchecked conversion warning is suppressed.
+
+Common warning categories include:
+
+- `"unchecked"`
+    
+- `"deprecation"`
+    
+- `"rawtypes"`
+
+
+Don't use this to hide warnings without understanding them
