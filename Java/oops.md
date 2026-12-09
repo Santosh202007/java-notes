@@ -11585,7 +11585,13 @@ interface Calculator {
 the compiler gives an error.
 
 
-## Marker interface
+
+
+
+
+
+
+
 
 # Enums  
 
@@ -12893,3 +12899,9 @@ Here:
 |Reflection|Inspects code metadata at runtime|
 |Annotation processing|Processes annotations, often at compile time|
 |`@Inherited`|Allows certain class annotations to be inherited|
+
+
+# Lambda Expressions
+
+
+# MarkerInterface
