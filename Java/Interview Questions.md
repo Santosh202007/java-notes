@@ -199,3 +199,34 @@ Essential
 11. Can an enum have instance variables and methods?
     
 12. What happens if you add a new enum constant to an existing application?
+
+
+
+
+
+
+
+
+13. What are annotations in Java?
+    
+14. Do annotations execute code?
+    
+15. What is the difference between `@interface` and `interface`?
+    
+16. What are meta-annotations?
+    
+17. Explain all three retention policies.
+    
+18. What happens if you don't specify `@Retention`?
+    
+19. What is the purpose of `@Target`?
+    
+20. What is the difference between `@Inherited` and normal inheritance?
+    
+21. How do you create a custom annotation?
+    
+22. How do you access annotations using reflection?
+    
+23. What is annotation processing?
+    
+24. How does Spring Boot use annotations?

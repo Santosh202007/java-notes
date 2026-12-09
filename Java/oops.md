@@ -12840,3 +12840,26 @@ Here:
 |`getMethod()`|Retrieves method metadata|
 |`getAnnotation()`|Retrieves annotation metadata|
 
+
+
+|Annotation|Purpose|
+|---|---|
+|`@RestController`|Marks a class as a REST controller|
+|`@GetMapping`|Maps HTTP GET requests to a method|
+|`@Service`|Marks a service-layer component|
+|`@Repository`|Marks a persistence-layer component|
+|`@Component`|Marks a class as a Spring-managed component|
+|`@Autowired`|Requests dependency injection|
+|`@Entity`|Marks a JPA entity|
+|`@Id`|Marks an entity's primary key|
+|`@Override`|Checks that a method correctly overrides or implements a method|
+
+|Concept|Meaning|
+|---|---|
+|Annotation|Metadata attached to program elements|
+|`@interface`|Syntax for declaring an annotation type|
+|`@Target`|Controls where an annotation can be used|
+|`@Retention`|Controls how long it is retained|
+|Reflection|Inspects code metadata at runtime|
+|Annotation processing|Processes annotations, often at compile time|
+|`@Inherited`|Allows certain class annotations to be inherited|
