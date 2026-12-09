@@ -12044,8 +12044,6 @@ ACTIVE
 ```
 
 ### Enums Vs Consonants
-
-```
 |Feature|`static final` constants|Enum|
 |---|---|---|
 |Fixed values|Yes|Yes|
@@ -12054,5 +12052,23 @@ ACTIVE
 |Can have constructors|Containing class can|Yes, restricted|
 |Predefined instances|Not necessarily|Yes|
 |Switch support|Depends on constant type|Yes|
+Example using constants:
+
 ```
+class Status {
+    public static final int PENDING = 1;
+    public static final int SUCCESS = 2;
+    public static final int FAILED = 3;
+}
+```
+
+The problem is that:
+
+```
+int status = 100;
+```
+
+This is valid even though `100` isn't a defined status.
+
+With Enum's, the compiler restricts the value to the defined Enum constants.
 
