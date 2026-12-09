@@ -172,3 +172,30 @@ Essential
 - `notifyAll()`
     
 - `finalize()` and why it is deprecated
+
+
+
+
+1. What is an enum, and why do we use it?
+    
+2. Are enum constants objects?
+    
+3. Can an enum have a constructor?
+    
+4. Can enum constructors be public?
+    
+5. Can an enum extend a class?
+    
+6. Can an enum implement multiple interfaces?
+    
+7. Can enums have abstract methods?
+    
+8. What is the difference between `values()` and `valueOf()`?
+    
+9. What does `ordinal()` return, and why should you avoid relying on it?
+    
+10. Can you compare enum constants using `==`?
+    
+11. Can an enum have instance variables and methods?
+    
+12. What happens if you add a new enum constant to an existing application?
