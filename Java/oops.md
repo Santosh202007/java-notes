@@ -12118,17 +12118,17 @@ Without `@Override`, Java would treat `sounds()` as a new method instead of warn
 **Java annotations**
 
 ```
-1. Built-in annotations**
+1. Built-in annotations
 
 Provided by Java itself.
 Examples: @Override, @Deprecated, @SuppressWarnings
 
-2. Meta-annotations**
+2. Meta-annotations
 
 Annotations used to define or configure other annotations.
 Examples: @Target, @Retention,@Documented,@Inherited
 
-3. Custom annotations**
+3. Custom annotations
 
 Annotations that developers create themselves.
 Example: @MyAnnotation
@@ -12228,3 +12228,40 @@ Common warning categories include:
 
 
 Don't use this to hide warnings without understanding them
+
+#### **D.** `@FunctionalInterface`
+
+Indicates that an interface is intended to be a functional interface.
+
+```
+@FunctionalInterface
+interface Calculator {
+    int add(int a, int b);
+}
+```
+
+A functional interface has exactly one abstract method.
+
+Compilation error: two abstract methods.
+
+### Meta
+
+**Meta-annotations are annotations that are applied to other annotations.**
+
+They define where an annotation can be used, how long it is retained, and how it behaves.
+
+#### Target
+Specifies where an annotation can be applied.
+
+For example:
+```
+import java.lang.annotation.*;
+
+@Target(ElementType.METHOD)
+@interface MyAnnotation {
+}
+```
+
+This annotation can b
+
+
