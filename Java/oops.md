@@ -12533,3 +12533,18 @@ Notice that `completed` has a default value, so you don't have to supply it ever
 
 Creating an annotation does not automatically make your program perform an action.
 
+For example:
+
+```
+@Important("Critical operation")
+void submitAssignment() {
+    System.out.println("Submitted");
+}
+```
+
+The annotation itself does not execute any code.
+
+To inspect it at runtime, we can use **Reflection**.
+
+Reflection allows Java code to inspect classes, methods, fields, constructors, and their metadata at runtime
+
