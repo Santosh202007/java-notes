@@ -12074,3 +12074,8 @@ With Enum's, the compiler restricts the value to the defined Enum constants.
 
 
 # Annotations
+
+An **annotation is metadata that provides additional information about Java code.**
+
+It does not directly change the business logic of your program. Instead, it gives information to the compiler, development tools, or frameworks that can inspect and process it.
+
