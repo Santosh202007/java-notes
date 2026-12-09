@@ -12315,16 +12315,35 @@ Because `display()` is a method.
 Specifies how long an annotation is retained.
 
 There are three retention policies:
-```
-SOURCE(Source code only)
-Annotation is discarded by the compiler and does not remain in the compiled class file.
-```
+
+##### SOURCE
+
+The annotation exists only in the source code.
+
+After compilation, the compiler discards the annotation. It won't be present in the compiled `.class` file.
+
 
 ```
-CLASSDefault policy
+import java.lang.annotation.*;
 
-Annotation is stored in the class file but is not required to be available through runtime reflection.
+@Retention(RetentionPolicy.SOURCE)
+@interface MyAnnotation {
+}
+
+class Student {
+
+    @MyAnnotation
+    void display() {
+        System.out.println("Hello");
+    }
+}
 ```
 
-```
-```
+Once compiled, `MyAnnotation` is not retained in the class file.
+
+**Where is it useful?**
+
+Tools that perform source-code checks or generate code during compilation.
+
+##### CLASS
+
