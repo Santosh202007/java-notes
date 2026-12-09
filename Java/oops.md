@@ -12309,3 +12309,22 @@ Because `display()` is a method.
 |`PACKAGE`|Packages|
 |`TYPE_PARAMETER`|Generic type parameters|
 |`TYPE_USE`|Uses of types|
+
+#### Retention
+
+Specifies how long an annotation is retained.
+
+There are three retention policies:
+```
+SOURCE(Source code only)
+Annotation is discarded by the compiler and does not remain in the compiled class file.
+```
+
+```
+CLASSDefault policy
+
+Annotation is stored in the class file but is not required to be available through runtime reflection.
+```
+
+```
+```
