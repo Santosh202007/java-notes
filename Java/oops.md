@@ -12347,3 +12347,69 @@ Tools that perform source-code checks or generate code during compilation.
 
 ##### CLASS
 
+This is the default retention policy when you don't specify `@Retention`.
+
+The annotation is stored in the compiled `.class` file, but Java does not make it available through runtime reflection.
+
+```
+@Retention(RetentionPolicy.CLASS)
+@interface MyAnnotation {
+}
+```
+
+The annotation survives compilation, but you cannot retrieve it through ordinary runtime reflection.
+
+
+##### RUNTIME
+The annotation is stored in the `.class` file and made available through reflection.
+
+```
+import java.lang.annotation.*;
+import java.lang.reflect.*;
+
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+@interface MyAnnotation {
+}
+
+```
+
+
+```
+
+import java.lang.annotation.*;
+import java.lang.reflect.*;
+
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+@interface MyAnnotation {
+}
+
+class Student {
+
+    @MyAnnotation
+    public void display() {
+        System.out.println("Hello");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+
+        Method m = Student.class.getMethod("display");
+
+        if (m.isAnnotationPresent(MyAnnotation.class)) {
+            System.out.println("Annotation is present!");
+        }
+    }
+}
+```
+
+**Output:**
+
+```
+Annotation is present!
+```
+
+
+
