@@ -12667,3 +12667,166 @@ We attach our custom annotation to that method:
 ```
 
 **Important:** At this point, Java has only attached metadata to the method. It has not executed any additional functionality because of the annotation.
+
+### **Step 4: Getting the method using Reflection**
+
+This is where things get interesting.
+
+```
+Method method =
+    Student.class.getMethod("submitAssignment");
+```
+
+Let's understand each part.
+
+**A.** `Student.class`
+
+This obtains the `Class` object representing the Student class.
+
+Remember:
+
+```
+Student obj = new Student();
+obj.getClass();
+```
+
+And:
+
+```
+Student.class;
+```
+
+Both can give you a `Class` object representing Student. The second doesn't require creating an object.
+
+**B.** `getMethod("submitAssignment")`
+
+This retrieves the public method named `submitAssignment` from the Student class.
+
+**C.** `Method method`
+
+`Method` is a class from the Reflection API.
+
+It represents a method and provides information about it.
+
+So, after execution:
+
+```
+Method method =
+    Student.class.getMethod("submitAssignment");
+```
+
+The variable `method` represents the `submitAssignment()` method.
+
+### **Step 5: Checking whether the annotation exists**
+
+```
+if (method.isAnnotationPresent(Important.class)) {
+```
+
+This checks whether the method has the `Important` annotation.
+
+It returns a boolean:
+
+- `true` → Annotation is present.
+    
+- `false` → Annotation is absent.
+    
+
+In our example, the annotation is present, so the condition evaluates to `true`.
+
+Notice:
+
+```
+Important.class
+```
+
+This represents the annotation type itself, not the annotation's String value.
+
+### **Step 6: Retrieving the annotation**
+
+```
+Important annotation =
+    method.getAnnotation(Important.class);
+```
+
+This retrieves the actual annotation instance associated with the method.
+
+Think of it this way:
+
+- `method` represents the method.
+    
+- `getAnnotation()` retrieves the requested annotation from that method.
+    
+- `annotation` holds the retrieved annotation reference.
+    
+
+### **Step 7: Retrieving the annotation value**
+
+```
+System.out.println(annotation.value());
+```
+
+Remember our annotation declaration?
+
+```
+@interface Important {
+    String value();
+}
+```
+
+We declared an element called `value`.
+
+When we applied the annotation:
+
+```
+@Important("Critical operation")
+```
+
+We supplied `"Critical operation"` as its value.
+
+Now:
+
+```
+annotation.value()
+```
+
+Retrieves that String.
+
+Output:
+
+```
+Critical operation
+```
+
+Total flow
+```
+1. Create custom annotation
+   @interface Important
+
+2. Attach annotation
+   @Important("Critical operation")
+
+3. Retrieve method
+   Student.class.getMethod(...)
+
+4. Check annotation
+   isAnnotationPresent(...)
+
+5. Retrieve annotation
+   getAnnotation(...)
+
+6. Read annotation value
+   annotation.value()
+
+Output: Critical operation
+```
+
+Here:
+
+- `Student.class` gives us a `Class` object representing the Student class.
+    
+- `getMethod()` is called on that `Class` object.
+    
+- It returns a `Method` object representing `submitAssignment()`
+
+
