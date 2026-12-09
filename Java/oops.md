@@ -11706,7 +11706,25 @@ Notice that inside the switch, we write `MONDAY`, not `Day.MONDAY`
 Java provides several built in methods for Enums.
 
 
+####  `values()`
 
+Returns an array containing all Enum constants in declaration order.
 
+```
+enum Season {
+    SUMMER,
+    WINTER,
+    RAINY
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        for (Season s : Season.values()) {
+            System.out.println(s);
+        }
+    }
+}
+```
 
 
