@@ -11369,63 +11369,6 @@ It cannot be called from the implementing class.
 ### Note
 An interface cannot have a constructor and it cannot be final.
 
-## Functional interface
-
-A functional interface has exactly on abstract method.
-It can still have:
-
-- Multiple default methods.
-    
-- Multiple static methods.
-    
-- Private methods.
-    
-- Methods corresponding to public methods of `Object`, without those counting toward the functional method count.
-
-Example:
-
-```
-@FunctionalInterface
-interface Calculator {
-
-    int add(int a, int b);
-
- default void display() {}
-
-    static void info() {}
-
-    private void helper() {}
-}
-```
-
-It can have:
-
-- One abstract method
-- Any number of `default` methods
-- Any number of `static` methods
-- Private methods
-
-The restriction is specifically on **abstract methods**.
-
- `@FunctionalInterface`
-This annotation tells Java:
-
-> "This interface is supposed to have exactly one abstract method."
-
-
-If you add another abstract method:
-
-```
-@FunctionalInterface
-interface Calculator {
-
-    int add(int a, int b);
-
-    int subtract(int a, int b);   // ❌
-}
-```
-
-the compiler gives an error.
 
 ## what if  a class and  interface have the same method?
 
@@ -11551,6 +11494,68 @@ class C extends A, B // ❌
 
 ### Default-method conflicts must be resolved
 
+
+
+## Functional interface
+
+A functional interface has exactly on abstract method.
+It can still have:
+
+- Multiple default methods.
+    
+- Multiple static methods.
+    
+- Private methods.
+    
+- Methods corresponding to public methods of `Object`, without those counting toward the functional method count.
+
+Example:
+
+```
+@FunctionalInterface
+interface Calculator {
+
+    int add(int a, int b);
+
+ default void display() {}
+
+    static void info() {}
+
+    private void helper() {}
+}
+```
+
+It can have:
+
+- One abstract method
+- Any number of `default` methods
+- Any number of `static` methods
+- Private methods
+
+The restriction is specifically on **abstract methods**.
+
+ `@FunctionalInterface`
+This annotation tells Java:
+
+> "This interface is supposed to have exactly one abstract method."
+
+
+If you add another abstract method:
+
+```
+@FunctionalInterface
+interface Calculator {
+
+    int add(int a, int b);
+
+    int subtract(int a, int b);   // ❌
+}
+```
+
+the compiler gives an error.
+
+
+## Marker interface
 
 # Enums  
 
@@ -12549,6 +12554,7 @@ To inspect it at runtime, we can use **Reflection**.
 Reflection allows Java code to inspect classes, methods, fields, constructors, and their metadata at runtime
 
 For Example:
+
 ```
 import java.lang.annotation.*;
 import java.lang.reflect.*;
@@ -12594,7 +12600,6 @@ Output:
 Critical operation
 ```
 
-### Understanding the code
 ### **Step 1: Import statements**
 
 ```
@@ -12730,7 +12735,7 @@ It returns a boolean:
 - `true` → Annotation is present.
     
 - `false` → Annotation is absent.
-    
+
 
 In our example, the annotation is present, so the condition evaluates to `true`.
 
@@ -12758,7 +12763,7 @@ Think of it this way:
 - `getAnnotation()` retrieves the requested annotation from that method.
     
 - `annotation` holds the retrieved annotation reference.
-    
+
 
 ### **Step 7: Retrieving the annotation value**
 
@@ -12824,9 +12829,14 @@ Output: Critical operation
 Here:
 
 - `Student.class` gives us a `Class` object representing the Student class.
-    
 - `getMethod()` is called on that `Class` object.
-    
 - It returns a `Method` object representing `submitAssignment()`
 
+|Expression|What it represents|
+|---|---|
+|`Student.class`|Student class metadata|
+|`Important.class`|Important annotation type metadata|
+|`student.getClass()`|Runtime class of the student object|
+|`getMethod()`|Retrieves method metadata|
+|`getAnnotation()`|Retrieves annotation metadata|
 
