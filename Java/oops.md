@@ -12528,3 +12528,8 @@ class Project {
 Notice that `completed` has a default value, so you don't have to supply it every time.
 
 **Annotation element types are restricted:** primitives, `String`, `Class`, enum types, annotation types, and single-dimensional arrays of these types are permitted. Arbitrary objects such as `ArrayList` cannot be annotation elements.
+
+## Working of annotations
+
+Creating an annotation does not automatically make your program perform an action.
+
