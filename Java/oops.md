@@ -11496,7 +11496,7 @@ class C extends A, B // ❌
 
 
 
-## Functional interface
+## Functional interface(SAM/Simple abstract method)
 
 A functional interface has exactly on abstract method.
 It can still have:
