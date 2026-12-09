@@ -11790,7 +11790,7 @@ public class Main {
 SUMMER
 String
 ```
-### **What's happening?**
+##### **What's happening?**
 
 - `s` refers to the Enum constant `Season.SUMMER`.
     
@@ -11832,5 +11832,76 @@ SUMMER
 Summer Season
 ```
 
+##### `getClass()`
 
+- `getClass()` is a method inherited from the `Object` class.
+- It returns a `Class` object representing the actual runtime class of an object.
+- It helps identify which class an object belongs to.
+
+
+```
+class Student {
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Student s = new Student();
+
+        System.out.println(s.getClass());
+    }
+}
+```
+
+Output:
+
+```
+class Student
+```
+
+Notice that `getClass()` returns a `Class` object, not a String.
+
+##### `getSimpleName()`
+
+- `getSimpleName()` is a method of the `Class` class.
+- It returns the class name as a simple String.
+- It excludes the package name.
+
+
+```
+class Student {
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Student s = new Student();
+
+        System.out.println(s.getClass().getSimpleName());
+    }
+}
+```
+
+Output:
+
+```
+Student
+```
+
+
+### **Can Enums have constructors, variables and methods?**
+
+**Yes! This is one of the most important parts of enums.**
+
+Enums can contain:
+
+- Instance variables
+    
+- Constructors
+    
+- Methods
+    
+- Abstract methods
+    
+- Implementations of interfaces
 
