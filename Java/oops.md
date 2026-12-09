@@ -12412,4 +12412,62 @@ Annotation is present!
 ```
 
 
+####  Documented
+Specifies that an annotation should be included in the generated Javadoc documentation of annotated elements.
+```
+@Documented
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.TYPE)
+@interface MyAnnotation {
+}
+```
 
+
+#### Inherited
+
+Allows an annotation on a class be inherited by its subclass when queried through java's annotation inheritance API's.
+
+```
+@Inherited
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.TYPE)
+@interface Important {
+}
+```
+
+Usage:
+
+```
+@Important
+class Parent {
+}
+
+class Child extends Parent {
+}
+```
+
+The annotation can be found on `Child` through:
+
+```
+Child.class.isAnnotationPresent(Important.class);
+```
+
+This returns `true`.
+
+Important interview detail: `@Inherited` applies only to class inheritance. It does not automatically propagate annotations through overridden methods, fields, or implemented interfaces.
+
+
+### Custom
+Now let's create an annotation ourselves.
+
+Suppose we want to mark certain methods as important.
+
+```
+import java.lang.annotation.*;
+
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+@interface Important {
+    String value();
+}
+```
