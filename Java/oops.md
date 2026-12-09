@@ -12471,3 +12471,60 @@ import java.lang.annotation.*;
     String value();
 }
 ```
+We created an annotation called `Important`
+
+It has an element named `value()` of type `String`.
+
+We can use it:
+
+```
+class Student {
+
+    @Important("Critical operation")
+    void submitAssignment() {
+        System.out.println("Assignment submitted");
+    }
+}
+```
+
+Here:
+
+- `@interface` declares a custom annotation.
+- `Important` is its name.
+- `value()` is an annotation element.
+- `"Critical operation"` is the value supplied to it.
+
+You can also define multiple elements:
+
+```
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+@interface TaskInfo {
+
+    String author();
+
+    int priority();
+
+    boolean completed() default false;
+}
+```
+
+Usage:
+
+```
+class Project {
+
+    @TaskInfo(
+        author = "Santosh",
+        priority = 1,
+        completed = true
+    )
+    void buildProject() {
+        System.out.println("Building project");
+    }
+}
+```
+
+Notice that `completed` has a default value, so you don't have to supply it every time.
+
+**Annotation element types are restricted:** primitives, `String`, `Class`, enum types, annotation types, and single-dimensional arrays of these types are permitted. Arbitrary objects such as `ArrayList` cannot be annotation elements.
