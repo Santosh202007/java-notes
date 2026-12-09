@@ -10081,6 +10081,36 @@ Animal a
 and `Animal` doesn't have a `run()` method.
 
 
+#### Anonymous Inner Class and Interface
+
+```
+@FunctionalInterface
+interface A {
+    void show();
+}
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        A obj = new A() {
+
+            @Override
+            public void show() {
+                System.out.println("in show");
+            }
+        };
+
+        obj.show();
+    }
+}
+```
+
+Output:
+```
+in show
+```
+
 ## Inner class and `this` keyword
 
 ```
