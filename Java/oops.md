@@ -417,7 +417,6 @@ public class d
 }
 ```
 
-##
 **Both `private` and `final` methods can be overloaded.** ✅
 
 Remember the key distinction:
@@ -2878,6 +2877,231 @@ public class Parent {
 }
 ```
 
+## Access Modifiers with constructors
+
+Access modifiers control **where a constructor can be accessed and from where an object of a class can be created.**
+
+Java provides four levels of access for constructors:
+
+1. `public`
+    
+2. `private`
+    
+3. `protected`
+    
+4. Default (package private)
+
+
+### **1. Public Constructor**
+
+- A `public` constructor can be accessed from anywhere.
+
+- Objects can be created from the same class, same package, or different packages.
+
+```
+class Student {
+
+    public Student() {
+        System.out.println("Public Constructor");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Student s = new Student();
+
+    }
+}
+```
+
+
+
+### 2.Private Constructor
+- A `private` constructor can only be accessed within the same class.
+    
+- It cannot be directly accessed from another class, even if both classes belong to the same package.
+    
+- It prevents other classes from directly creating objects using `new`.
+    
+- Commonly used in the Singleton Design Pattern and Utility Classes.
+
+```
+class Student {
+
+    private Student() {
+        System.out.println("Private Constructor");
+    }
+
+    public static void createObject() {
+        Student s = new Student();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Student.createObject();
+
+    }
+}
+```
+
+**Use:** When you want to restrict object creation from outside the class.
+
+
+### **3. Protected Constructor**
+
+- A `protected` constructor can be accessed:
+    
+    1. Within the same class.
+        
+    2. By other classes within the same package.
+        
+    3. By subclasses in different packages through inheritance.
+        
+    
+- A non-subclass in a different package cannot directly access it.
+
+#### **Example : Accessing from a different package through inheritance**
+
+**Project structure:**
+
+```
+Project
+│
+├── package1
+│   └── Parent.java
+│
+└── package2
+    ├── Child.java
+    └── Main.java
+```
+
+**1. Parent.java (package1)**
+
+```
+package package1;
+
+public class Parent {
+
+    protected Parent() {
+        System.out.println("Parent Constructor Called");
+    }
+}
+```
+
+**2. Child.java (package2)**
+
+```
+package package2;
+
+import package1.Parent;
+
+public class Child extends Parent {
+
+    public Child() {
+        super();
+        System.out.println("Child Constructor Called");
+    }
+}
+```
+
+**3. Main.java (package2)**
+
+```
+package package2;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Child obj = new Child();
+
+    }
+}
+```
+
+**Output:**
+
+```
+Parent Constructor Called
+Child Constructor Called
+```
+
+### **4. Default Constructor (No Access Modifier/Package private)**
+
+- When no access modifier is specified, the constructor gets default (package-private) access.
+    
+- It can be accessed only within the same package.
+    
+- It cannot be directly accessed from a different package unless access is provided through another mechanism.
+    
+
+**Example:**
+
+```
+class Student {
+
+    Student() {
+        System.out.println("Default Constructor");
+    }
+}
+```
+
+**Use:** When you want object creation to be restricted to classes within the same package.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # Inheritance
 
 Inheritance is the mechanism by which one class(child's) inherits the properties of  another class(parent's) so instead  of  writing the same code again the  child class reuses the existing properties of parent class it can add its own features as well.
@@ -4040,13 +4264,870 @@ Every constructor reaches its parent through `super()`.
 
 
 ## Object Class
+the object class is one of the most fundamental classes in java because it is the root of java's class hierarchy.
+
+### What is object class
+
+Object is a predefined  class available in the java. Lang package
+```
+public class Object
+{
+}
+```
+
+Every Java class directly or indirectly inherits from `Object`, unless it is an interface or another special type.
+
+Consider:
+```
+class Animal {
+}
+
+class Dog extends Animal {
+}
+```
+
+You didn't explicitly extend `Object`, but Java treats your class as though you wrote:
+
+```
+class Animal extends Object {
+}
+
+class Dog extends Animal {
+}
+
+```
+
+The inheritance hierarchy becomes:
+
+**Object**
+
+Root class
+
+**Animal**
+
+**Dog**
+
+**Important:** Java classes have a common superclass: `Object`.
+### **2. Why does Java need the Object class?**
+
+Imagine Java didn't have a common parent class.
+
+You would have:
+
+```
+class Student {
+}
+
+class Employee {
+}
+
+class Animal {
+}
+```
+
+There would be no common superclass through which Java could treat all these class instances uniformly.
+
+With `Object`, you can write:
+
+```
+Object a = new Student();
+Object b = new Employee();
+Object c = new Animal();
+```
+
+All three are valid because each class ultimately inherits from `Object`.
+
+This is an example of **upcasting** and enables generic object handling.
+
+For example:
+```
+Object obj = "Hello";
+
+System.out.println(obj.toString());
+```
+The reference type is `Object`, but the actual object is a `String`.
+### **3. Methods of the Object class**
+
+These are the methods you should know for interviews.
+
+| Method               | Purpose                                      |
+| -------------------- | -------------------------------------------- |
+| `toString()`         | Returns a string representation of an object |
+| `equals(Object obj)` | Checks logical equality                      |
+| `hashCode()`         | Returns an object's hash code                |
+| `getClass()`         | Returns the runtime class of an object       |
+| `clone()`            | Creates a copy of an object                  |
+| `finalize()`         | Legacy finalization method; deprecated       |
+| `wait()`             | Makes a thread wait                          |
+| `notify()`           | Wakes one waiting thread                     |
+| `notifyAll()`        | Wakes all waiting threads                    |
+
+####  `toString()` **method**
+
+This method returns a string representation of an object.
+
+Every Java class inherits it from `Object`.
+Example:
+
+```
+class Student {
+    int id = 101;
+    String name = "Santosh";
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Student s = new Student();
+
+        System.out.println(s.toString());
+    }
+}
+```
+
+You might expect something like:
+
+```
+101 Santosh
+```
+
+But the default output looks similar to:
+
+```
+Student@5acf9800
+```
+Why?
+
+Because the default implementation of `Object.toString()` returns a string containing:
+
+- The runtime class name.
+    
+- The `@` symbol.
+    
+- The hexadecimal representation of the object's hash code.
+ 
+
+Conceptually, its implementation is:
+
+```
+public String toString() {
+    return getClass().getName() + "@" +
+           Integer.toHexString(hashCode());
+}
+```
+
+##### **Why override** `toString()`**?**
+
+Because the default output isn't very useful when debugging or displaying objects.
+
+```
+class Student {
+    int id = 101;
+    String name = "Santosh";
+
+    @Override
+    public String toString() {
+        return "ID: " + id + ", Name: " + name;
+    }
+}
+```
+
+Now:
+
+```
+Student s = new Student();
+
+System.out.println(s);
+```
+
+Output:
+
+```
+ID: 101, Name: Santosh
+```
+
+Notice something interesting:
+
+```
+System.out.println(s);
+```
+
+automatically calls:
+
+```
+System.out.println(s.toString());
+```
+
+when `s` is a non-null object.
+
+**Interview takeaway:** Override `toString()` to provide a meaningful textual representation of an object.
+
+Note: If you even try to print a reference variable it calls to obj.tostring() method and
+the default implementation of `Object.toString()` returns a string containing:
+
+- The runtime class name.
+    
+- The `@` symbol.
+    
+- The hexadecimal representation of the object's hash code.
+
+#### `equals()` **method**
+
+This is probably one of the most important methods in the entire `Object` class.
+
+First, understand the problem.
+
+```
+class Student {
+    int id;
+
+    Student(int id) {
+        this.id = id;
+    }
+}
+```
+
+Now create two objects:
+
+```
+Student s1 = new Student(101);
+Student s2 = new Student(101);
+
+System.out.println(s1 == s2);
+```
+
+Output:
+
+```
+false
+```
+
+Why?
+
+Because `==` compares object references.
+
+Although both objects contain the same `id`, they are two separate objects.
+
+Now try:
+
+```
+System.out.println(s1.equals(s2));
+```
+
+You might expect `true`, but it actually returns:
+
+```
+false
+```
+
+Why?
+
+Because the default implementation of `equals()` in `Object` compares references, just like `==`.
+
+##### **How do we solve this?**
+
+We override `equals()`.
+
+```
+class Student {
+    int id;
+
+    Student(int id) {
+        this.id = id;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+
+        if (this == obj)
+            return true;
+
+        if (obj == null)
+            return false;
+
+        if (getClass() != obj.getClass())
+            return false;
+
+        Student other = (Student) obj;
+
+        return this.id == other.id;
+    }
+}
+```
+
+Now:
+
+```
+Student s1 = new Student(101);
+Student s2 = new Student(101);
+
+System.out.println(s1 == s2);
+System.out.println(s1.equals(s2));
+```
+
+Output:
+
+```
+false
+true
+```
+
+##### **Understand every line**
+
+**1.**
+
+```
+if (this == obj)
+    return true;
+```
+
+If both references point to the same object, they are obviously equal.
+
+**2.**
+
+```
+if (obj == null)
+    return false;
+```
+
+A non-null Student object cannot be logically equal to null.
+
+**3.**
+
+```
+if (getClass() != obj.getClass())
+    return false;
+```
+
+Checks whether both objects belong to exactly the same runtime class.
+
+**4.**
+
+```
+Student other = (Student) obj;
+```
+
+Converts the `Object` reference into a `Student` reference.
+
+This is Downcasting.
+
+**5.**
+
+```
+return this.id == other.id;
+```
+
+Finally, compare the actual data.
+
+##### `==` **vs** `equals()`
+
+| `==`                                   | `equals()`                           |
+| -------------------------------------- | ------------------------------------ |
+| Operator                               | Method                               |
+| Compares references for objects        | Compares according to implementation |
+| Primitive values are compared directly | Not applicable to primitive types    |
+
+Remember: `equals()` does not automatically compare object contents. You must override it to define logical equality.
+
+| Comparison              | What it compares by default   |
+| ----------------------- | ----------------------------- |
+| `==` between objects    | References                    |
+| `Object.equals()`       | References                    |
+| `String.equals()`       | String contents               |
+| Custom class `equals()` | References, unless overridden |
+#### `hashCode()` **method**
+
+Now we get to an important connection.
+
+What is a hash code?
+
+A hash code is an integer value returned by an object's `hashCode()` method.
+
+```
+Student s = new Student(101);
+
+System.out.println(s.hashCode());
+```
+
+Example output:
+
+```
+1523554304
+```
+
+The actual value can differ between executions and objects.
+
+##### **Why do we need hash codes?**
+
+Consider a `HashMap`:
+
+```
+HashMap<Student, String> map = new HashMap<>();
+
+Student s1 = new Student(101);
+Student s2 = new Student(101);
+
+map.put(s1, "Santosh");
+
+System.out.println(map.get(s2));
+```
+
+What should happen if `s1` and `s2` represent the same student?
+
+Ideally, the result should be:
+
+```
+Santosh
+```
+
+But if you override only `equals()` and leave the default `hashCode()`, the result may be:
+
+```
+null
+```
+
+Why?
+
+Because hash-based collections use both `hashCode()` and `equals()`.
+
+The simplified process is:
+```
+**HashMap receives a key**
+
+**1. hashCode()**
+
+Determines the hash/bucket location
+
+**2. equals()**
+
+Checks equality against keys in the relevant bucket
+
+**Find the matching key**
+```
+##### **The most important contract of** `hashCode()`
+
+Java specifies:
+
+1. If two objects are equal according to `equals()`, they **must have the same hash code**.
+    
+2. If two objects have the same hash code, they do not necessarily have to be equal.
+    
+3. An object's hash code should remain consistent during an execution as long as the information used in equality comparisons hasn't changed.
+    
+
+This is a crucial interview distinction:
+
+```
+Same equals() result (true)
+          ↓
+Same hashCode() is mandatory
+
+Same hashCode()
+          ↓
+Does NOT guarantee equals() is true
+```
+
+##### **Correct implementation**
+
+```
+import java.util.Objects;
+
+class Student {
+    int id;
+
+    Student(int id) {
+        this.id = id;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+
+        if (this == obj)
+            return true;
+
+        if (!(obj instanceof Student))
+            return false;
+
+        Student other = (Student) obj;
+
+        return this.id == other.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
+}
+```
+
+Now:
+
+```
+Student s1 = new Student(101);
+Student s2 = new Student(101);
+
+System.out.println(s1.equals(s2));
+System.out.println(s1.hashCode() == s2.hashCode());
+```
+
+Output:
+
+```
+true
+true
+```
+
+**Interview rule: Whenever you override** `equals()`**, you should also override** `hashCode()`**.**
+
+####  `getClass()` **method**
+
+This method returns the actual runtime class of an object.
+
+Example:
+
+```
+class Animal {
+}
+
+class Dog extends Animal {
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Animal a = new Dog();
+
+        System.out.println(a.getClass());
+    }
+}
+```
+
+Output:
+
+```
+class Dog
+```
+
+Notice:
+
+```
+Animal a = new Dog();
+```
+
+- Reference type = `Animal`
+    
+- Actual object type = `Dog`
+    
+
+`getClass()` returns the actual runtime class, not the reference type.
+
+##### `getClass()` **vs** `instanceof`
+
+```
+Animal a = new Dog();
+
+System.out.println(a.getClass() == Dog.class);
+System.out.println(a instanceof Animal);
+System.out.println(a instanceof Dog);
+```
+
+Output:
+
+```
+true
+true
+true
+```
+Difference:
+
+- `getClass()` gives the exact runtime class.
+    
+- `instanceof` checks whether the object is an instance of a type or its subtype.
 
 
 
-# Variable hiding
+
+For example:
+
+```
+class Animal {}
+class Dog extends Animal {}
+
+Animal a = new Dog();
+
+System.out.println(a instanceof Animal); // true
+System.out.println(a.getClass() == Animal.class); // false
+```
+
+##### **Important interview fact**
+
+`getClass()` is a `final` method in `Object`, so you cannot override it.
+
+#### `clone()` **method**
+
+This method is used to create a copy of an object.
+
+
+Consider:
+
+```
+class Student implements Cloneable {
+
+    int id = 101;
+}
+```
+
+To clone:
+
+```
+Student s1 = new Student();
+
+Student s2 = (Student) s1.clone();
+```
+
+However, there's an important issue.
+
+`Object.clone()` is protected, so you generally expose it through a public method in your class.
+
+A complete example:
+
+```
+class Student implements Cloneable {
+
+    int id = 101;
+
+    @Override
+    public Object clone() throws CloneNotSupportedException {
+        return super.clone();
+    }
+}
+```
+
+Then:
+
+```
+Student s1 = new Student();
+
+Student s2 = (Student) s1.clone();
+
+System.out.println(s1.id);
+System.out.println(s2.id);
+```
+
+Output:
+
+```
+101
+101
+```
+
+##### **What is** `Cloneable`**?**
+
+`Cloneable` is a marker interface.
+
+It doesn't contain methods.
+
+It tells `Object.clone()` that cloning of this object's class is permitted.
+
+Without implementing `Cloneable`, calling `super.clone()` normally throws:
+
+```
+CloneNotSupportedException
+```
+
+##### **Shallow Copy vs Deep Copy**
+
+This is an important interview topic associated with cloning.
+
+Suppose:
+
+```
+class Address {
+    String city;
+}
+
+class Student implements Cloneable {
+
+    int id;
+    Address address;
+
+    @Override
+    public Object clone() throws CloneNotSupportedException {
+        return super.clone();
+    }
+}
+```
+
+When `super.clone()` runs, it performs a **shallow copy**.
+
+
+![[Pasted image 20261206204801.png]]
+
+
+
+The primitive fields are copied, but reference fields are copied as references. Both objects point to the same `Address`.
+
+A **deep copy** creates separate copies of the referenced mutable objects as well.
+
+|Shallow copy|Deep copy|
+|---|---|
+|Copies field values|Copies field values and nested mutable objects|
+|Reference fields point to the same objects|Reference fields point to separately copied objects|
+|Changes to shared nested objects affect both|Changes to copied nested objects are independent|
+
+In modern Java, copy constructors or explicit copy methods are often preferred over `Object.clone()`.
+
+####  `wait()`**,** `notify()` **and** `notifyAll()`
+
+These methods are related to **multithreading and inter-thread communication**.
+
+All three belong to the `Object` class.
+
+Why are they in `Object` instead of `Thread`?
+
+Because every Java object can act as a monitor lock, allowing threads to coordinate using that object's monitor.
+
+##### **A.** `wait()`
+
+Makes the current thread wait until another thread notifies it (or it is otherwise interrupted or the wait times out).
+
+```
+synchronized (obj) {
+    obj.wait();
+}
+```
+
+##### **B.** `notify()`
+
+Wakes up one thread waiting on that object's monitor.
+
+```
+synchronized (obj) {
+    obj.notify();
+}
+```
+
+##### **C.** `notifyAll()`
+
+Wakes up all threads waiting on that object's monitor.
+
+```
+synchronized (obj) {
+    obj.notifyAll();
+}
+```
+
+##### **Important rules**
+
+1. These methods must be called while the current thread owns the object's monitor, normally inside a `synchronized` block or method.
+    
+2. Otherwise, Java throws `IllegalMonitorStateException`.
+    
+3. `wait()` releases the object's monitor while waiting.
+    
+4. `sleep()` does not release a monitor that the thread already owns.
+    
+5. After notification, a waiting thread must reacquire the monitor before continuing.
+
+
+##### `wait()` **vs** `sleep()`
+
+|`wait()`|`sleep()`|
+|---|---|
+|Object class method|Thread class static method|
+|Used for thread coordination|Used to pause execution|
+|Releases the object's monitor|Doesn't release an owned monitor|
+|Called on an object|Called using `Thread.sleep()`|
+|Must own the monitor|Doesn't require synchronization|
+
+Example:
+
+```
+synchronized (obj) {
+    obj.wait();
+}
+```
+
+Compare:
+
+```
+Thread.sleep(1000);
+```
+
+These are fundamental multithreading interview concepts.
+
+####  `finalize()` **method**
+
+This is a legacy method associated with garbage collection.
+
+Historically, the JVM could invoke `finalize()` before reclaiming an object.
+
+Example:
+
+```
+class Student {
+
+    @Override
+    protected void finalize() {
+        System.out.println("Object is being finalized");
+    }
+}
+```
+
+You might have seen examples like:
+
+```
+Student s = new Student();
+
+s = null;
+
+System.gc();
+```
+
+People sometimes expect `finalize()` to execute immediately.
+
+**That expectation is incorrect.**
+
+- Garbage collection is not guaranteed to happen immediately.
+    
+- Calling `System.gc()` is only a request.
+    
+- Execution of `finalize()` is not guaranteed.
+    
+- It can cause unpredictable resource-management behavior.
+    
+
+Deprecated -`finalize()` has been deprecated since Java 9 and deprecated for removal since Java 18.
+
+Don't use it in modern Java development.
+
+For resource management, prefer:
+
+- `try-with-resources`
+    
+- `AutoCloseable`
+    
+- Explicit resource closing
+
+
+| Method            | Return type | Important detail                         |
+| ----------------- | ----------- | ---------------------------------------- |
+| `toString()`      | `String`    | String representation                    |
+| `equals(Object)`  | `boolean`   | Logical equality when overridden         |
+| `hashCode()`      | `int`       | Hash code                                |
+| `getClass()`      | `Class<?>`  | Runtime class                            |
+| `clone()`         | `Object`    | Shallow copy by default                  |
+| `wait()`          | `void`      | Wait indefinitely                        |
+| `wait(long)`      | `void`      | Wait with timeout                        |
+| `wait(long, int)` | `void`      | Wait with millisecond/nanosecond timeout |
+| `notify()`        | `void`      | Wake one waiting thread                  |
+| `notifyAll()`     | `void`      | Wake all waiting threads                 |
+| `finalize()`      | `void`      | Deprecated legacy method                 |
+
+
+## Variable hiding
 
 How that internals work if two classes have same variable names and they use inheritance ,how the usage of this and super works
-## Example 1
+### Example 1
 ```
 package test;
 
@@ -4089,7 +5170,7 @@ public class ex2 {
     }
 }
 ```
-### Step 1
+#### Step 1
 
 ```
 Vehicle v = new Vehicle("Porchse");
@@ -4117,7 +5198,7 @@ Vehicle.name = "Porchse"
 
 ---
 
-### Step 2
+#### Step 2
 
 ```
 Car c = new Car("911");
@@ -4208,7 +5289,7 @@ Car.name = "911"
 
 ---
 
-### Step 3
+#### Step 3
 
 ```
 c.display();
@@ -4361,7 +5442,7 @@ null
 Porchse
 ```
 
-## Example 2
+### Example 2
 ```
 package test;
 
@@ -4405,7 +5486,7 @@ public class ex2 {
 }
 ```
 
-### Output
+#### Output
 ```
 null
 911
@@ -4414,12 +5495,12 @@ porchse
 ```
 
 
-## conclusion
+#### conclusion
 `this` always refers to the **current object**, which is the object that was created (even if it's a child object). When a child object is created, the parent constructor runs first. Inside the parent constructor, `this` still refers to the **same child object**, not a separate parent object. Therefore, if the parent constructor initializes an inherited field using `this`, it initializes the parent part of that child object.
 
 
 
-## final conclusion
+### final conclusion
 `this` always refers to the current object, which is the object that was created (even if it's a child object). When a child object is created, the parent constructor runs first. Inside the parent constructor, `this` still refers to the same child object, not a separate parent object. Therefore, if the parent constructor initializes a field using `this`, it initializes the parent field that exists inside that child object. When multiple classes in the inheritance hierarchy have fields with the same name, the executing class determines which field `this.field` refers to.
 
 # Method overriding
@@ -9132,7 +10213,7 @@ An inner class isn't automatically inheritance.
 
 ## What is interface
 
-An interface is a contact that specifies behavior implementing classes must provide.
+An interface is a contract that specifies behavior implementing classes must provide.
 
 Basic Example:
 ```
@@ -10291,6 +11372,15 @@ An interface cannot have a constructor and it cannot be final.
 ## Functional interface
 
 A functional interface has exactly on abstract method.
+It can still have:
+
+- Multiple default methods.
+    
+- Multiple static methods.
+    
+- Private methods.
+    
+- Methods corresponding to public methods of `Object`, without those counting toward the functional method count.
 
 Example:
 
@@ -10299,6 +11389,12 @@ Example:
 interface Calculator {
 
     int add(int a, int b);
+
+ default void display() {}
+
+    static void info() {}
+
+    private void helper() {}
 }
 ```
 
@@ -10456,7 +11552,160 @@ class C extends A, B // ❌
 ### Default-method conflicts must be resolved
 
 
-# Enums
+# Enums  
+
+An Enum(enumeration) is a special type in java used to define a fixed set of name constants.
+
+
+For example you are building an application that  tracks the status of an order.
+
+An order can have only these statuses:
+- PENDING
+- PROCESSING
+- SHIPPED
+- DELIVERED
+- CANCELLED
+
+**Using strings:**
+
+```
+String status = "PENDING";
+status = "PENDNG"; // Typo — compiler won't catch it
+```
+
+**Using integers:**
+
+```
+int status = 1;
+```
+
+What does `1` represent? You need to remember the mapping.
+
+Using an Enum:
+
+```
+enum OrderStatus {
+    PENDING,
+    PROCESSING,
+    SHIPPED,
+    DELIVERED,
+    CANCELLED
+}
+```
+
+Now:
+
+```
+public class Main
+{
+public static void main(String[]args)
+{
+OrderStatus status=OrderStatus.PENDING;
+System.out.println(status);
+}
+}
+```
+Output:
+
+```
+PENDING
+```
+
+You can only assign values belonging to `OrderStatus`.
+
+
+## Enum Dynamics
+
+### **How are Enums different from normal classes?**
+
+An Enum is just not a collection of strings or consonants.
+
+Every Enum in java is  internally a special class and every Enum constant in an instance of that Enum class.
+
+Consider :
+
+```
+enum Direction {
+    NORTH,
+    SOUTH,
+    EAST,
+    WEST
+}
+```
+
+Conceptually, Java creates four predefined instances:
+
+![[Pasted image 20261209180125.png]]
+
+For example :
+
+```
+Direction d = Direction.NORTH;
+```
+Here ,d refers to the predefined NORTH Enum instance.
+
+### Important points:
+
+- Enums are implicitly subclasses of `java.lang.Enum`.
+    
+- An Enum cannot extend another class because Java classes have single inheritance.
+    
+- An Enum can implement interfaces.
+    
+- You cannot create Enum objects using `new`.
+    
+- Enum constants are implicitly `public static final`.
+
+
+### Enum with Switch
+
+```
+enum Day {
+    MONDAY,
+    TUESDAY,
+    WEDNESDAY,
+    THURSDAY,
+    FRIDAY,
+    SATURDAY,
+    SUNDAY
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Day day = Day.MONDAY;
+
+        switch(day) {
+
+            case MONDAY:
+                System.out.println("Start of the week");
+                break;
+
+            case SATURDAY:
+            case SUNDAY:
+                System.out.println("Weekend");
+                break;
+
+            default:
+                System.out.println("Working day");
+        }
+    }
+}
+```
+
+Output:
+
+```
+Start of the week
+```
+
+Notice that inside the switch, we write `MONDAY`, not `Day.MONDAY`
+
+### Enum methods
+
+Java provides several built in methods for Enums.
+
+
 
 
 
