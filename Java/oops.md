@@ -11727,4 +11727,40 @@ public class Main {
 }
 ```
 
+#### `valueOf()`
 
+Converts a matching string into its Enum constant.
+
+```
+Season s = Season.valueOf("SUMMER");
+
+System.out.println(s);
+```
+
+Output:
+
+```
+SUMMER
+```
+
+But:
+
+```
+Season s = Season.valueOf("summer");
+```
+
+This throws `IllegalArgumentException` because the match is case-sensitive.
+
+#### `ordinal()`
+
+Returns the zero-based position of an Enum constant.
+
+```
+System.out.println(Season.SUMMER.ordinal()); // 0
+System.out.println(Season.WINTER.ordinal()); // 1
+System.out.println(Season.RAINY.ordinal());  // 2
+```
+
+**Interview warning:** Avoid using `ordinal()` as a permanent identifier or storing it in a database. Changing the declaration order changes the ordinal values.
+
+`name()`
