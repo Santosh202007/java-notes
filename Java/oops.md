@@ -12548,3 +12548,122 @@ To inspect it at runtime, we can use **Reflection**.
 
 Reflection allows Java code to inspect classes, methods, fields, constructors, and their metadata at runtime
 
+For Example:
+```
+import java.lang.annotation.*;
+import java.lang.reflect.*;
+
+// Creating a custom annotation
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+@interface Important {
+    String value();
+}
+
+// Normal class
+class Student {
+
+    @Important("Critical operation")
+    public void submitAssignment() {
+        System.out.println("Submitted");
+    }
+}
+
+// Main class
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+
+        Method method =
+            Student.class.getMethod("submitAssignment");
+
+        if (method.isAnnotationPresent(Important.class)) {
+
+            Important annotation =
+                method.getAnnotation(Important.class);
+
+            System.out.println(annotation.value());
+        }
+    }
+}
+```
+
+Output:
+
+```
+Critical operation
+```
+
+### Understanding the code
+### **Step 1: Import statements**
+
+```
+import java.lang.annotation.*;
+import java.lang.reflect.*;
+```
+
+We import two packages.
+
+| Package                | Purpose                                                                             |
+| ---------------------- | ----------------------------------------------------------------------------------- |
+| `java.lang.annotation` | Provides annotation-related types such as `Retention`, `Target`, and `ElementType`. |
+| `java.lang.reflect`    | Provides reflection-related types such as `Method`, `Field`, and `Constructor`      |
+
+
+### **Step 2: Creating our custom annotation**
+
+```
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+@interface Important {
+    String value();
+}
+```
+
+Let's break this down.
+
+**A.** `@Retention(RetentionPolicy.RUNTIME)`
+
+We want this annotation to be available at runtime.
+
+Why?
+
+Because later, we want to retrieve it using reflection.
+
+**B.** `@Target(ElementType.METHOD)`
+
+Our annotation can only be applied to methods.
+
+**C.** `@interface Important`
+
+We are declaring a custom annotation named `Important`.
+
+**D.** `String value();`
+
+This declares an annotation element.
+
+It allows us to provide a String when using the annotation.
+
+### **Step 3: Applying the annotation**
+
+```
+class Student {
+
+    @Important("Critical operation")
+    public void submitAssignment() {
+        System.out.println("Submitted");
+    }
+}
+```
+
+We have a normal Java class called `Student`.
+
+Inside it, we have a method called `submitAssignment()`.
+
+We attach our custom annotation to that method:
+
+```
+@Important("Critical operation")
+```
+
+**Important:** At this point, Java has only attached metadata to the method. It has not executed any additional functionality because of the annotation.
