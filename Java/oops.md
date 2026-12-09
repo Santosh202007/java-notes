@@ -11896,12 +11896,31 @@ Student
 Enums can contain:
 
 - Instance variables
-    
 - Constructors
-    
 - Methods
-    
 - Abstract methods
-    
 - Implementations of interfaces
 
+```
+enum PaymentStatus {
+
+    PENDING("Payment is waiting"),
+    SUCCESS("Payment completed"),
+    FAILED("Payment failed");
+
+    private String message;
+
+    PaymentStatus(String message) {
+        this.message = message;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+}
+```
+
+
+
+
+### **Can each enum constant have different behavior
