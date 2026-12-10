@@ -13079,9 +13079,126 @@ If the functional interface method returns a value, the lambda must return a com
 You can either specify all parameter types or let Java infer them. You cannot mix explicit and inferred parameter types in the same lambda parameter list.
 
 ### Examples
+#### **1. Two parameters – Both** `int` **– Returns an** `int`
 
+##### **Syntax 1: Without parameter types and with** `return`
 
+```
+@FunctionalInterface
+interface Calculator {
+    int operate(int a, int b);
+}
 
+public class Main {
+    public static void main(String[] args) {
+
+        Calculator obj = (a, b) -> {
+            return a + b;
+        };
+
+        System.out.println(obj.operate(10, 20));
+    }
+}
+```
+
+Output:
+
+```
+30
+```
+
+##### **Syntax 2: Without parameter types and without curly braces**
+
+When the lambda contains only one expression, you can omit `{}` and `return`.
+
+```
+@FunctionalInterface
+interface Calculator {
+    int operate(int a, int b);
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Calculator obj = (a, b) -> a + b;
+
+        System.out.println(obj.operate(10, 20));
+    }
+}
+```
+
+Output:
+
+```
+30
+```
+
+##### **Syntax 3: With parameter types**
+
+```
+@FunctionalInterface
+interface Calculator {
+    int operate(int a, int b);
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Calculator obj = (int a, int b) -> {
+            return a + b;
+        };
+
+        System.out.println(obj.operate(10, 20));
+    }
+}
+```
+
+Output:
+
+```
+30
+```
+
+##### **Syntax 4: With parameter types, without curly braces**
+
+```
+@FunctionalInterface
+interface Calculator {
+    int operate(int a, int b);
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Calculator obj = (int a, int b) -> a + b;
+
+        System.out.println(obj.operate(10, 20));
+    }
+}
+```
+
+Output:
+
+```
+30
+```
+
+**Remember:** When specifying parameter types, specify them for both parameters. You cannot write `(int a, b)`.
+
+|Parameters|Return type|Lambda syntax|
+|---|---|---|
+|Two|Value|`(a, b) -> a + b`|
+|Two|Value|`(a, b) -> { return a + b; }`|
+|Two|void|`(a, b) -> System.out.println(a + b)`|
+|Two|void|`(a, b) -> { System.out.println(a + b); }`|
+|One|Value|`a -> a * a`|
+|One|Value|`(a) -> { return a * a; }`|
+|One|void|`a -> System.out.println(a)`|
+|One|void|`(int a) -> { System.out.println(a); }`|
+|Zero|Value|`() -> 100`|
+|Zero|Value|`() -> { return 100; }`|
+|Zero|void|`() -> System.out.println("Hello")`|
+|Zero|void|`() -> { System.out.println("Hello"); }`|
 
 
 
