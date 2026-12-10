@@ -13253,7 +13253,7 @@ Instead of creating a new interface every time, you can use these.
 ```
 
 
-##### **A. Predicate**
+#### **A. Predicate**
 
 A Predicate accepts an input and returns `true` or `false`.
 
@@ -13298,7 +13298,7 @@ Other composition methods include:
 - `and()`
 - `or()`
 - `negate()`
-##### **B. Function**
+#### **B. Function**
 
 A Function accepts one input and produces one output.
 
@@ -13333,3 +13333,55 @@ The first `Integer` is the input type.
 The second `Integer` is the output type.
 
 Its abstract method is `apply()`.
+
+#### **C. Consumer**
+
+A Consumer accepts input but does not return anything.
+
+```
+import java.util.function.Consumer;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Consumer<String> print = name -> System.out.println(name);
+
+        print.accept("Santosh");
+    }
+}
+```
+
+Output:
+
+```
+Santosh
+```
+
+Its abstract method is `accept()`.
+
+#### **D. Supplier**
+
+A Supplier doesn't accept any input but returns a value.
+
+```
+import java.util.function.Supplier;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Supplier<String> message = () -> "Hello Java";
+
+        System.out.println(message.get());
+    }
+}
+```
+
+Output:
+
+```
+Hello Java
+```
+
+Its abstract method is `get()`.
