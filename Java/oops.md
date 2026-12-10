@@ -13004,80 +13004,6 @@ Important: A lambda does not work with just any interface. Its target type must 
 
 ##  Lambda syntax in detail
 
-Let's understand the different forms.
-
-### **A. No parameters**
-
-```
-() -> System.out.println("Hello");
-```
-
-Corresponding interface:
-
-```
-interface Greeting {
-    void greet();
-}
-```
-
-### **B. One parameter**
-
-```
-name -> System.out.println(name);
-```
-
-Corresponding interface:
-
-```
-interface Printer {
-    void print(String name);
-}
-```
-
-You can also write:
-
-```
-(String name) -> System.out.println(name);
-```
-
-Parentheses around a single parameter are optional when the type is omitted.
-
-### **C. Multiple parameters**
-
-```
-(a, b) -> a + b;
-```
-
-Corresponding interface:
-
-```
-interface Calculator {
-    int calculate(int a, int b);
-}
-```
-
-### **D. Multiple statements**
-
-When you have multiple statements, use curly braces.
-
-```
-(a, b) -> {
-    int result = a + b;
-    System.out.println(result);
-    return result;
-};
-```
-
-If the functional interface method returns a value, the lambda must return a compatible value on every applicable execution path.
-
-### **E. Explicit parameter types**
-
-```
-(int a, int b) -> a + b;
-```
-
-You can either specify all parameter types or let Java infer them. You cannot mix explicit and inferred parameter types in the same lambda parameter list.
-
 ### Examples
 #### **1. Two parameters – Both** `int` **– Returns an** `int`
 
@@ -13200,6 +13126,12 @@ Output:
 |Zero|void|`() -> System.out.println("Hello")`|
 |Zero|void|`() -> { System.out.println("Hello"); }`|
 
+#### Rules
+1. **Zero parameters:** Always use `()`.
+2. **One parameter:** Parentheses are optional if you omit the parameter type.
+3. **Multiple parameters:** Parentheses are mandatory.
+4. **Single expression:** You can omit curly braces and `return` for value-returning lambdas.
+5. **Multiple statements:** Use curly braces. If the functional interface returns a value, use an appropriate `return` statement.
 
 
 
