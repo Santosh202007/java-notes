@@ -12904,6 +12904,7 @@ Here:
 # Lambda Expressions
 
 ## Lambda
+
 A lambda expression is a concise way to provide an implementation of a **functional interface**.
 
 
@@ -13132,6 +13133,11 @@ Output:
 3. **Multiple parameters:** Parentheses are mandatory.
 4. **Single expression:** You can omit curly braces and `return` for value-returning lambdas.
 5. **Multiple statements:** Use curly braces. If the functional interface returns a value, use an appropriate `return` statement.
+
+## Why Lambda
+
+
+
 
 
 
