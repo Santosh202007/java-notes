@@ -12903,6 +12903,7 @@ Here:
 
 # Lambda Expressions
 
+## Lambda
 A lambda expression is a concise way to provide an implementation of a **functional interface**.
 
 
@@ -12999,10 +13000,85 @@ provides the implementation of that method.
 - `->` separates parameters from implementation.
 - The expression on the right is the method body.
 
+Important: A lambda does not work with just any interface. Its target type must be a functional interface.
 
+##  Lambda syntax in detail
 
+Let's understand the different forms.
 
+### **A. No parameters**
 
+```
+() -> System.out.println("Hello");
+```
+
+Corresponding interface:
+
+```
+interface Greeting {
+    void greet();
+}
+```
+
+### **B. One parameter**
+
+```
+name -> System.out.println(name);
+```
+
+Corresponding interface:
+
+```
+interface Printer {
+    void print(String name);
+}
+```
+
+You can also write:
+
+```
+(String name) -> System.out.println(name);
+```
+
+Parentheses around a single parameter are optional when the type is omitted.
+
+### **C. Multiple parameters**
+
+```
+(a, b) -> a + b;
+```
+
+Corresponding interface:
+
+```
+interface Calculator {
+    int calculate(int a, int b);
+}
+```
+
+### **D. Multiple statements**
+
+When you have multiple statements, use curly braces.
+
+```
+(a, b) -> {
+    int result = a + b;
+    System.out.println(result);
+    return result;
+};
+```
+
+If the functional interface method returns a value, the lambda must return a compatible value on every applicable execution path.
+
+### **E. Explicit parameter types**
+
+```
+(int a, int b) -> a + b;
+```
+
+You can either specify all parameter types or let Java infer them. You cannot mix explicit and inferred parameter types in the same lambda parameter list.
+
+### Examples
 
 
 
