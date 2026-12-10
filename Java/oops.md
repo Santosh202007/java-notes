@@ -13223,6 +13223,85 @@ Java provides several ready-made functional interfaces in the `java.util.functio
 
 Instead of creating a new interface every time, you can use these.
 
+### **Four Fundamental Functional Interfaces in Java**
 
+```
+1. Predicate
+
+- Takes input → Returns boolean
+- Used for conditions and filtering.
+- Method: boolean test(T t)
+
+2. Function
+
+- Takes input → Returns output
+- Used for transformation.
+- Method: R apply(T t)
+
+3. Consumer
+
+- Takes input → Returns nothing.
+- Used for performing an action.
+- Method: void accept(T t)
+
+
+4. Supplier
+
+- Takes no input → Returns output.
+- Used for supplying or generating values.
+- Method: T get()
+```
+
+
+##### **A. Predicate**
+
+A Predicate accepts an input and returns `true` or `false`.
+
+```
+import java.util.function.Predicate;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Predicate<Integer> isEven = n -> n % 2 == 0;
+
+        System.out.println(isEven.test(10));
+        System.out.println(isEven.test(7));
+    }
+}
+```
+
+Output:
+
+```
+true
+false
+```
+
+The abstract method of Predicate is `test()`.
+
+Predicate also provides useful methods:
+
+```
+Predicate<Integer> greaterThanTen = n -> n > 10;
+Predicate<Integer> even = n -> n % 2 == 0;
+
+Predicate<Integer> result = greaterThanTen.and(even);
+
+System.out.println(result.test(20)); // true
+System.out.println(result.test(8));  // false
+```
+
+Other composition methods include:
+
+- `and()`
+    
+- `or()`
+    
+- `negate()`
+    
+
+### **B. Function**
 
 
