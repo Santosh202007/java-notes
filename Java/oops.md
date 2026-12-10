@@ -11585,8 +11585,7 @@ interface Calculator {
 the compiler gives an error.
 
 
-
-
+## Marker interface
 
 
 
@@ -13134,6 +13133,57 @@ Output:
 4. **Single expression:** You can omit curly braces and `return` for value-returning lambdas.
 5. **Multiple statements:** Use curly braces. If the functional interface returns a value, use an appropriate `return` statement.
 
+## How does Java know which method the lambda implements?
+
+This is called **target typing**.
+
+Consider:
+
+```
+@FunctionalInterface
+interface Calculator {
+    int calculate(int a, int b);
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Calculator c = (a, b) -> a + b;
+    }
+}
+```
+
+How does Java know that `a` and `b` are integers?
+
+Because the compiler knows the target type is `Calculator`.
+
+It looks at the single abstract method:
+
+```
+int calculate(int a, int b);
+```
+
+Therefore, it infers:
+
+- `a` is an `int`.
+    
+- `b` is an `int`.
+    
+- The lambda must produce an `int`.
+    
+
+This is called **type inference**.
+
+A lambda expression does not have a standalone functional-interface type. Its target functional-interface type comes from the context in which it is used.
+
+For example:
+
+```
+Calculator c = (a, b) -> a + b;
+```
+
+The target type is `Calculator`.
 
 
 
@@ -13167,4 +13217,12 @@ Output:
 
 
 
-# MarkerInterface
+## Java's built in Functional interfaces
+
+Java provides several ready-made functional interfaces in the `java.util.function` package.
+
+Instead of creating a new interface every time, you can use these.
+
+
+
+
