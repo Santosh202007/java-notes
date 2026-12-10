@@ -13388,9 +13388,9 @@ Its abstract method is `get()`.
 
 We will learn about more of the functional interfaces later runnable, callable etc.
 
-|Interface|Input|Output|Abstract method|
-|---|---|---|---|
-|`Predicate<T>`|T|boolean|`test()`|
-|`Function<T,R>`|T|R|`apply()`|
-|`Consumer<T>`|T|void|`accept()`|
-|`Supplier<T>`|None|T|`get()`|
+| Interface       | Input | Output  | Abstract method |
+| --------------- | ----- | ------- | --------------- |
+| `Predicate<T>`  | T     | boolean | `test()`        |
+| `Function<T,R>` | T     | R       | `apply()`       |
+| `Consumer<T>`   | T     | void    | `accept()`      |
+| `Supplier<T>`   | None  | T       | `get()`         |
