@@ -13134,7 +13134,6 @@ Output:
 4. **Single expression:** You can omit curly braces and `return` for value-returning lambdas.
 5. **Multiple statements:** Use curly braces. If the functional interface returns a value, use an appropriate `return` statement.
 
-## Why Lambda
 
 
 
