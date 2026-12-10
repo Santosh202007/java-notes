@@ -12890,18 +12890,151 @@ Here:
 |`@Id`|Marks an entity's primary key|
 |`@Override`|Checks that a method correctly overrides or implements a method|
 
-|Concept|Meaning|
-|---|---|
-|Annotation|Metadata attached to program elements|
-|`@interface`|Syntax for declaring an annotation type|
-|`@Target`|Controls where an annotation can be used|
-|`@Retention`|Controls how long it is retained|
-|Reflection|Inspects code metadata at runtime|
-|Annotation processing|Processes annotations, often at compile time|
-|`@Inherited`|Allows certain class annotations to be inherited|
+| Concept               | Meaning                                          |
+| --------------------- | ------------------------------------------------ |
+| Annotation            | Metadata attached to program elements            |
+| `@interface`          | Syntax for declaring an annotation type          |
+| `@Target`             | Controls where an annotation can be used         |
+| `@Retention`          | Controls how long it is retained                 |
+| Reflection            | Inspects code metadata at runtime                |
+| Annotation processing | Processes annotations, often at compile time     |
+| `@Inherited`          | Allows certain class annotations to be inherited |
 
 
 # Lambda Expressions
+
+A lambda expression is a concise way to provide an implementation of a **functional interface**.
+
+
+Basic syntax:
+
+```
+(parameters) -> expression
+```
+
+Or:
+
+```
+(parameters) -> {
+    // statements
+}
+```
+
+For example:
+
+```
+interface Greeting {
+    void sayHello();
+}
+```
+
+Traditionally, to provide an implementation:
+
+```
+public class Main {
+
+    public static void main(String[] args) {
+
+        Greeting g = new Greeting() {
+            @Override
+            public void sayHello() {
+                System.out.println("Hello Java");
+            }
+        };
+
+        g.sayHello();
+    }
+}
+```
+
+This is an anonymous class.
+
+Now the same thing using a lambda:
+
+```
+public class Main {
+
+    public static void main(String[] args) {
+
+        Greeting g = () -> System.out.println("Hello Java");
+
+        g.sayHello();
+    }
+}
+```
+
+Output:
+
+```
+Hello Java
+```
+
+Much shorter!
+
+What exactly happened?
+
+Look at the interface:
+
+```
+interface Greeting {
+    void sayHello();
+}
+```
+
+It has one abstract method:
+
+```
+void sayHello();
+```
+
+Our lambda:
+
+```
+() -> System.out.println("Hello Java")
+```
+
+provides the implementation of that method.
+
+- `()` represents the method parameters. There are none here.
+- `->` separates parameters from implementation.
+- The expression on the right is the method body.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 # MarkerInterface
