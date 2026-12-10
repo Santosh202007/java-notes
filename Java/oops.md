@@ -13296,12 +13296,40 @@ System.out.println(result.test(8));  // false
 Other composition methods include:
 
 - `and()`
-    
 - `or()`
-    
 - `negate()`
-    
+##### **B. Function**
 
-### **B. Function**
+A Function accepts one input and produces one output.
 
+```
+import java.util.function.Function;
 
+public class Main {
+
+    public static void main(String[] args) {
+
+        Function<Integer, Integer> square = n -> n * n;
+
+        System.out.println(square.apply(5));
+    }
+}
+```
+
+Output:
+
+```
+25
+```
+
+Here:
+
+```
+Function<Integer, Integer>
+```
+
+The first `Integer` is the input type.
+
+The second `Integer` is the output type.
+
+Its abstract method is `apply()`.
