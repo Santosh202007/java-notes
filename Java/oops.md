@@ -13394,3 +13394,5 @@ We will learn about more of the functional interfaces later runnable, callable e
 | `Function<T,R>` | T     | R       | `apply()`       |
 | `Consumer<T>`   | T     | void    | `accept()`      |
 | `Supplier<T>`   | None  | T       | `get()`         |
+
+# Exception handling
