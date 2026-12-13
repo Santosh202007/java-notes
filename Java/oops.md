@@ -14265,3 +14265,36 @@ public class Main {
     }
 }
 ```
+
+Here:
+
+- `readFile()` declares that it may throw `IOException`.
+- The caller handles the exception using `try-catch`.
+
+
+```
+import java.io.*;
+
+public class Main {
+
+    static void readFile() throws IOException {
+        FileReader file = new FileReader("data.txt");
+    }
+
+    public static void main(String[] args) throws IOException {
+        readFile();
+    }
+}
+```
+
+**What happens here?**
+
+1. `FileReader` may throw `FileNotFoundException`.
+2. `readFile()` declares `throws IOException`.
+3. `main()` calls `readFile()`.
+4. `main()` also declares `throws IOException`.
+5. The exception can propagate to the JVM if nobody handles it.
+
+Notice that `FileNotFoundException` is a subclass of `IOException`, so declaring `IOException` is sufficient.
+
+#### 
