@@ -13395,8 +13395,117 @@ We will learn about more of the functional interfaces later runnable, callable e
 | `Consumer<T>`   | T     | void    | `accept()`      |
 | `Supplier<T>`   | None  | T       | `get()`         |
 
+# Errors
+In Java, errors in a program are commonly classified into three categories:
+
+1. Compile-time errors
+2. Runtime errors
+3. Logical errors
+
+Let's understand each with examples.
+
+## **1. Compile-time errors**
+
+These errors are detected by the compiler during compilation.
+
+The compiler prevents the program from compiling successfully until the errors are fixed.
+
+**Example 1: Syntax error**
+
+```
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello") 
+    }
+}
+```
+
+Missing semicolon.
+
+**Example 2: Type mismatch**
+
+```
+int age = "20";
+```
+
+You are assigning a String to an integer variable.
+
+**Example 3: Undefined variable**
+
+```
+System.out.println(x);
+```
+
+If `x` has not been declared, the compiler reports an error.
+
+Compilation fails
+
+## **2. Runtime errors**
+
+These errors occur while the program is executing.
+
+The program successfully compiles, but an exception or error occurs during execution.
+
+**Example 1: ArithmeticException**
+
+```
+int a = 10 / 0;
+```
+
+**Example 2: NullPointerException**
+
+```
+String s = null;
+System.out.println(s.length());
+```
+
+**Example 3: ArrayIndexOutOfBoundsException**
+
+```
+int[] arr = {10, 20, 30};
+System.out.println(arr[5]);
+```
+
+Program encounters an exception
+
+##  **3. Logical errors**
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # Exception handling
 
+
+
+
+## Exception
+
+An exception is an event that disrupts the normal execution of a program.
+
+```
+public class Main {
+    public static void main(String[] args) {
+
+        int a = 10;
+        int b = 0;
+
+        int result = a / b;
+
+        System.out.println(result);
+        System.out.println("Program completed");
+    }
+}
+```
 
 
 
