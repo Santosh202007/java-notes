@@ -13397,4 +13397,111 @@ We will learn about more of the functional interfaces later runnable, callable e
 
 # Exception handling
 
-  
+## Note
+**Once an exception occurs inside a** `try` **block, the remaining statements inside that** `try` **block are skipped.** Even if you write three different `catch` blocks, execution doesn't resume from where the exception occurred.
+
+Let's understand with an example.
+
+### **Example 1: Three statements, three exceptions**
+
+```
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            System.out.println("Statement 1");
+            int a = 10 / 0;  // ArithmeticException
+
+            System.out.println("Statement 2");
+            int[] arr = new int[2];
+            System.out.println(arr[5]); // ArrayIndexOutOfBoundsException
+
+            System.out.println("Statement 3");
+            String s = null;
+            System.out.println(s.length()); // NullPointerException
+        }
+
+        catch (ArithmeticException e) {
+            System.out.println("Arithmetic Exception");
+        }
+
+        catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Array Index Exception");
+        }
+
+        catch (NullPointerException e) {
+            System.out.println("Null Pointer Exception");
+        }
+    }
+}
+```
+
+**Output:**
+
+```
+Statement 1
+Arithmetic Exception
+```
+
+#### **Why?**
+
+1. Statement 1 executes successfully.
+2. `10 / 0` throws an `ArithmeticException`.
+3. JVM immediately stops executing the remaining statements in the `try` block.
+4. JVM searches for a matching `catch` block.
+5. The `ArithmeticException` catch block executes.
+6. The other catch blocks are skipped.
+
+### **Example 2: What if you want all three exceptions to be handled?**
+
+You need separate `try-catch` blocks.
+
+```
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            int a = 10 / 0;
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Arithmetic Exception");
+        }
+
+        try {
+            int[] arr = new int[2];
+            System.out.println(arr[5]);
+        }
+        catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Array Index Exception");
+        }
+
+        try {
+            String s = null;
+            System.out.println(s.length());
+        }
+        catch (NullPointerException e) {
+            System.out.println("Null Pointer Exception");
+        }
+    }
+}
+```
+
+**Output:**
+
+```
+Arithmetic Exception
+Array Index Exception
+Null Pointer Exception
+```
+
+### **Remember this interview concept**
+
+|Situation|Behaviour|
+|---|---|
+|Exception occurs in `try`|Remaining statements in that try are skipped|
+|Matching `catch` found|That catch executes|
+|Multiple catch blocks|Only the matching catch executes|
+|After catch execution|Execution continues after the try-catch structure|
+|Want to handle multiple independent exceptions|Use separate try-catch blocks|
+
+**One important point:** Multiple `catch` blocks are designed to handle different possible exceptions, not multiple exceptions occurring sequentially in the same `try` block.
