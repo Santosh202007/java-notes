@@ -14236,10 +14236,51 @@ Output:
 Something went wrong
 Program continues
 ```
+
+
 #### **Interview definition**
 
 `throw` **is a Java keyword used to explicitly throw an exception object, disrupting the normal flow of program execution and transferring control to the appropriate exception handler.**
 
+
+
+```
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            int age = 15;
+
+            if (age < 18) {
+                throw new ArithmeticException("Not eligible");
+            }
+
+            System.out.println("Eligible");
+
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Exception caught: " + e.getMessage());
+        }
+
+        System.out.println("Program continues...");
+    }
+}
+```
+
+**Output:**
+
+```
+Exception caught: Not eligible
+Program continues...
+```
+
+Notice something important:
+
+- `throw` creates the exception.
+- `ArithmeticException` is thrown.
+- Java searches for a matching catch block.
+- The matching catch block executes.
+- `Eligible` is never printed because execution leaves the try block immediately.
 ### throws
 
 `throws` is used in a method declaration to specify exceptions that the method may propagate to its caller.
