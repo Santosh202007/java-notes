@@ -14167,6 +14167,75 @@ Start
 Exception in thread "main" java.lang.ArithmeticException: Invalid operation
 ```
 
+You can throw either:
+
+1. A newly created exception object.
+2. An existing exception object.
+
+#### **1. Throwing a new exception**
+
+```
+public class Main {
+    public static void main(String[] args) {
+        throw new ArithmeticException("Invalid calculation");
+    }
+}
+```
+
+Output:
+
+```
+Exception in thread "main" java.lang.ArithmeticException: Invalid calculation
+```
+
+#### **2. Throwing an existing exception object**
+
+Your example:
+
+```
+public class Main {
+    public static void main(String[] args) {
+        Exception e = new Exception("Something went wrong");
+
+        throw e;
+    }
+}
+```
+
+Here is what happens:
+
+1. `new Exception("Something went wrong")` creates an exception object.
+2. The reference variable `e` stores its reference.
+3. `throw e` explicitly throws that existing exception object.
+4. Normal execution is interrupted.
+5. If no matching `catch` block handles it, the exception propagates to the caller
+
+####  Can we catch an explicitly thrown exception?
+
+Absolutely!
+
+```
+public class Main {
+    public static void main(String[] args) {
+        try {
+            Exception e = new Exception("Something went wrong");
+            throw e;
+        }
+        catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println("Program continues");
+    }
+}
+```
+
+Output:
+
+```
+Something went wrong
+Program continues
+```
 #### **Interview definition**
 
 `throw` **is a Java keyword used to explicitly throw an exception object, disrupting the normal flow of program execution and transferring control to the appropriate exception handler.**
