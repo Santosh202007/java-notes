@@ -14474,6 +14474,8 @@ Exception propagation means an exception moves up the call stack until some meth
 
 Consider:
 
+##### Case 1: Unchecked exceptions
+
 ```
 public class Main {
 
@@ -14506,4 +14508,29 @@ Output:
 ```
 Exception handled in main
 ```
+
+##### **What happens when the exception occurs?**
+
+1. `method3()` attempts `10 / 0`.
+2. Java throws an `ArithmeticException`.
+3. `method3()` does not have a catch block.
+4. The exception propagates back to `method2()`.
+5. `method2()` also doesn't catch it, so it propagates to `method1()`.
+6. `method1()` doesn't catch it either.
+7. The exception reaches `main()`.
+8. The `catch (ArithmeticException e)` block in `main()` catches it.
+
+Note:
+**You do NOT need to write** `throws` **in every method when dealing with unchecked exceptions.**
+
+`ArithmeticException` is an unchecked exception because it extends `RuntimeException`.
+
+Therefore, Java allows you to propagate it through multiple methods without declaring `throws`.
+
+An exception doesn't have to be caught in the method where it occurs.
+
+It can propagate up the call stack until:
+
+- A matching catch block handles it.
+- Or it reaches the JVM without being handled, resulting in abnormal termination
 
