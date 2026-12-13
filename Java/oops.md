@@ -14338,4 +14338,171 @@ public class Main {
 
 Notice that `FileNotFoundException` is a subclass of `IOException`, so declaring `IOException` is sufficient.
 
-#### 
+#### **Why do we use** `throws`**?**
+
+Suppose you have a method that performs a file operation.
+
+You have two choices:
+
+**Option A: Handle the exception inside the method**
+
+```
+import java.io.*;
+
+public class Main {
+
+    static void readFile() {
+        try {
+            FileReader file = new FileReader("data.txt");
+        }
+        catch (IOException e) {
+            System.out.println("File operation failed");
+        }
+    }
+
+    public static void main(String[] args) {
+        readFile();
+    }
+}
+```
+
+Here, the method itself handles the exception.
+
+**Option B: Declare the exception using** `throws`
+
+```
+import java.io.*;
+
+public class Main {
+
+    static void readFile() throws IOException {
+        FileReader file = new FileReader("data.txt");
+    }
+
+    public static void main(String[] args) {
+        try {
+            readFile();
+        }
+        catch (IOException e) {
+            System.out.println("File operation failed");
+        }
+    }
+}
+```
+
+Here:
+
+- `readFile()` doesn't handle the exception.
+- It declares that it may throw an `IOException`.
+- The responsibility is passed to its caller.
+- `main()` handles it.
+
+
+**This is the primary purpose of** `throws`**: transferring exception-handling responsibility to the calling method.**
+
+#### **Can we declare multiple exceptions?**
+
+Yes!
+
+You can declare multiple exceptions separated by commas.
+
+```
+import java.io.*;
+import java.sql.*;
+
+public class Main {
+
+    static void performOperation() throws IOException, SQLException {
+
+        // Operations that may throw these exceptions
+    }
+
+    public static void main(String[] args) {
+        try {
+            performOperation();
+        }
+        catch (IOException | SQLException e) {
+            System.out.println("Operation failed");
+        }
+    }
+}
+```
+
+Syntax:
+
+```
+returnType methodName() throws Exception1, Exception2, Exception3 {
+    // Code
+}
+```
+
+#### **Does** `throws` **work with unchecked exceptions?**
+
+Yes!
+
+You can declare unchecked exceptions using `throws`.
+
+```
+public class Main {
+
+    static void divide() throws ArithmeticException {
+        int result = 10 / 0;
+    }
+
+    public static void main(String[] args) {
+        divide();
+    }
+}
+```
+
+This compiles successfully.
+
+Why?
+
+Because `ArithmeticException` is unchecked. The compiler doesn't require you to handle it or declare it.
+
+You can declare it if you want, but it is optional.
+
+| Exception type | Can use `throws`? | Is declaration mandatory? |
+| -------------- | ----------------- | ------------------------- |
+| Checked        | Yes               | Yes, if not caught        |
+| Unchecked      | Yes               | No(optional)              |
+
+#### **Exception Propagation**
+
+Exception propagation means an exception moves up the call stack until some method handles it.
+
+Consider:
+
+```
+public class Main {
+
+    static void method3() {
+        int result = 10 / 0;
+    }
+
+    static void method2() {
+        method3();
+    }
+
+    static void method1() {
+        method2();
+    }
+
+    public static void main(String[] args) {
+
+        try {
+            method1();
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Exception handled in main");
+        }
+    }
+}
+```
+
+Output:
+
+```
+Exception handled in main
+```
