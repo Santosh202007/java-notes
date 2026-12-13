@@ -13758,7 +13758,7 @@ Output:
 Arithmetic exception
 ```
 
-**Why don't all three catch blocks execute?**
+**Why don't all  catch blocks execute?**
 
 Because the first statement throws `ArithmeticException`.
 
