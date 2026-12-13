@@ -13605,7 +13605,7 @@ In Java, **all exceptions and errors originate from the** `Throwable` **class**,
        +-- InterruptedException
 ```
 
-## **1. Throwable**
+### **1. Throwable**
 
 `Throwable` is the superclass of all classes that can be thrown using the `throw` keyword and caught using `catch`.
 
@@ -13615,7 +13615,7 @@ It has two direct subclasses:
 2. Error
 
 
-## **2. Exception**
+### **2. Exception**
 
 Exceptions represent conditions that an application might want to handle.
 
@@ -13649,7 +13649,7 @@ Examples:
 - ClassCastException
 - IllegalArgumentException
 
-## **3. Error**
+### **3. Error**
 
 Errors represent serious problems generally outside the application's ability to recover from normally.
 
@@ -13663,7 +13663,17 @@ Examples:
 Errors are also unchecked because the compiler doesn't force you to handle or declare them.
 
 
+**Throwable**
 
+**Exception** — Checked + Unchecked
+
+- **Checked:** Exception subclasses other than `RuntimeException` and its subclasses.
+- **Unchecked:** `RuntimeException` and its subclasses.
+
+
+**Error** — Unchecked
+
+- Its subclasses are unchecked.
 
 
 
@@ -14190,6 +14200,80 @@ public class Main {
 Therefore, the method returns **20**.
 
 Remember: Avoid `return` inside `finally` because it can suppress a pending exception as well as override a pending return.
+
+## Catching errors
+
+In Java, you can catch an `Error` using a normal `try-catch` block because `Error` extends `Throwable`.
+
+### **Example**
+
+```
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            throw new OutOfMemoryError("Memory exhausted");
+        }
+        catch (OutOfMemoryError e) {
+            System.out.println("Error caught: " + e.getMessage());
+        }
+
+        System.out.println("Program continues...");
+    }
+}
+```
+
+**Output:**
+
+```
+Error caught: Memory exhausted
+Program continues...
+```
+
+### **Can we catch all Errors using** `catch (Error e)`**?**
+
+Yes.
+
+```
+try {
+    // Some code
+}
+catch (Error e) {
+    System.out.println("An error occurred");
+}
+```
+
+This catches `Error` and its subclasses.
+
+### **Can we catch both Exceptions and Errors?**
+
+Yes. You can even catch both using `Throwable`.
+
+```
+try {
+    // Some code
+}
+catch (Throwable t) {
+    System.out.println("Something went wrong");
+}
+```
+
+Because both `Exception` and `Error` extend `Throwable`.
+
+### **Important interview point**
+
+| Catch block                  | What it catches                         |
+| ---------------------------- | --------------------------------------- |
+| `catch (Exception e)`        | Exceptions, including RuntimeExceptions |
+| `catch (RuntimeException e)` | RuntimeExceptions and subclasses        |
+| `catch (Error e)`            | Errors and subclasses                   |
+| `catch (Throwable t)`        | Both Exceptions and Errors              |
+
+Important
+
+Although Java allows you to catch Errors, you generally should not catch them to attempt normal recovery. Errors often indicate serious JVM or resource problems, such as memory exhaustion.
+
+**Remember:** Catching an Error is legal. Recovering safely from an Error is a different matter.
 
 ## throw vs throws
 
