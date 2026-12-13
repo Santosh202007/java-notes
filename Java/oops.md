@@ -14095,3 +14095,7 @@ public class Main {
 Therefore, the method returns **20**.
 
 Remember: Avoid `return` inside `finally` because it can suppress a pending exception as well as override a pending return.
+
+## throw vs throws
+
+They sound similar but have different purposes.
