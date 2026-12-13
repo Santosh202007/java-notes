@@ -13847,3 +13847,173 @@ Compilation error
 
 In Java, every `catch` must immediately follow the `try` block it belongs to (or another catch/finally belonging to that same try).
 
+## **Multiple catch blocks**
+
+You can have multiple catch blocks for a single try block.
+
+```
+try {
+    // Risky code
+}
+catch (ArithmeticException e) {
+    // Handle arithmetic exception
+}
+catch (NullPointerException e) {
+    // Handle null pointer exception
+}
+catch (Exception e) {
+    // Handle other exceptions
+}
+```
+
+Java executes the first matching catch block.
+
+### **Important: Catch block ordering**
+
+More specific exceptions must come before more general exceptions.
+
+Correct:
+
+```
+try {
+    int result = 10 / 0;
+}
+catch (ArithmeticException e) {
+    System.out.println("Arithmetic exception");
+}
+catch (Exception e) {
+    System.out.println("General exception");
+}
+```
+
+Incorrect:
+
+```
+try {
+    int result = 10 / 0;
+}
+catch (Exception e) {
+    System.out.println("General exception");
+}
+catch (ArithmeticException e) {
+    System.out.println("Arithmetic exception");
+}
+```
+
+Why compilation error?
+
+Because `Exception` is the parent of `ArithmeticException`.
+
+The first catch block already catches arithmetic exceptions. Therefore, the second catch block is unreachable.
+
+**Interview rule:** Always place child exceptions before parent exceptions.
+
+### **Multi-catch**
+
+If multiple exception types need the same handling, Java allows you to combine them using `|`.
+
+```
+try {
+    // Risky code
+}
+catch (ArithmeticException | NullPointerException e) {
+    System.out.println("Invalid operation");
+}
+```
+
+This avoids writing duplicate catch blocks.
+
+
+## **finally block**
+
+The `finally` block contains cleanup code that normally executes whether an exception occurs or not.
+
+Syntax:
+
+```
+try {
+    // Risky code
+}
+catch (Exception e) {
+    // Handle exception
+}
+finally {
+    // Cleanup code
+}
+```
+
+Example without an exception:
+
+```
+public class Main {
+
+    public static void main(String[] args) {
+
+        try {
+            System.out.println("Inside try");
+        }
+        catch (Exception e) {
+            System.out.println("Inside catch");
+        }
+        finally {
+            System.out.println("Inside finally");
+        }
+    }
+}
+```
+
+Output:
+
+```
+Inside try
+Inside finally
+```
+
+Example with an exception:
+
+```
+public class Main {
+
+    public static void main(String[] args) {
+
+        try {
+            int result = 10 / 0;
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Exception handled");
+        }
+        finally {
+            System.out.println("Finally executed");
+        }
+    }
+}
+```
+
+Output:
+
+```
+Exception handled
+Finally executed
+```
+
+### **What if there is no catch block?**
+
+You can write `try-finally` without a catch block.
+
+```
+try {
+    System.out.println(10 / 0);
+}
+finally {
+    System.out.println("Cleanup");
+}
+```
+
+The `finally` block executes, and the exception propagates to the caller if it is not handled.
+
+**Output:**
+
+```
+Cleanup
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+```
