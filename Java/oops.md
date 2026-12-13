@@ -14017,3 +14017,81 @@ The `finally` block executes, and the exception propagates to the caller if it i
 Cleanup
 Exception in thread "main" java.lang.ArithmeticException: / by zero
 ```
+
+### **What if the try block has a return statement?**
+
+```
+public class Main {
+
+    static int test() {
+
+        try {
+            return 10;
+        }
+        finally {
+            System.out.println("Finally executed");
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(test());
+    }
+}
+```
+
+Output:
+
+```
+Finally executed
+10
+```
+
+The `finally` block executes before the method actually returns.
+
+### **Can finally ever fail to execute?**
+
+Yes. The common statement "finally always executes" is not technically absolute.
+
+Examples where it might not execute:
+
+- JVM terminates using `System.exit()`.
+- The process is forcibly terminated.
+- The machine crashes.
+- The JVM itself fails before it can execute the block.
+
+### **Important interview trap: return inside finally**
+
+```
+public class Main {
+
+    static int test() {
+        try {
+            return 10;
+        }
+        finally {
+            return 20;
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(test());
+    }
+}
+```
+
+**Output:**
+
+```
+20
+```
+
+**Explanation:**
+
+1. `try` executes `return 10`. The return is pending; the method hasn't returned yet.
+2. Before completing the return, Java executes the `finally` block.
+3. `finally` executes `return 20`.
+4. This overrides the pending `return 10`.
+
+Therefore, the method returns **20**.
+
+Remember: Avoid `return` inside `finally` because it can suppress a pending exception as well as override a pending return.
