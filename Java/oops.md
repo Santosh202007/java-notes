@@ -13446,7 +13446,7 @@ These errors occur while the program is executing.
 
 The program successfully compiles, but an exception or error occurs during execution.
 
-**Example 1: ArithmeticException**
+**Example 1: Arithmetic Exception**
 
 ```
 int a = 10 / 0;
@@ -13470,17 +13470,47 @@ Program encounters an exception
 
 ##  **3. Logical errors**
 
+These occur when your program executes successfully but produces an incorrect result because your logic is wrong.
+
+**Example:**
+
+```
+public class Main {
+    public static void main(String[] args) {
+
+        int length = 10;
+        int breadth = 5;
+
+        int area = length + breadth;
+
+        System.out.println(area);
+    }
+}
+```
+
+Output:
+
+```
+15
+```
+
+But the correct formula for the area of a rectangle is:
+
+\[ Area = length \times breadth \]
+
+The correct answer is `50`, not `15`.
+
+The compiler doesn't report an error because the code is syntactically and type-wise valid
 
 
+###  Note
 
+Don't confuse these two:
 
+- **Compile-time errors** are reported by the compiler.
+- **Runtime exceptions** occur during execution.
 
-
-
-
-
-
-
+Also, not every runtime failure is technically an exception. Java has `Error` subclasses too, such as `OutOfMemoryError` and `StackOverflowError`.
 
 
 # Exception handling
