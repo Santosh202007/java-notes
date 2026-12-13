@@ -13554,9 +13554,71 @@ What happened?
 
 This is where exception handling becomes useful.
 
+Exception handling allows us to handle certain failures and continue execution where appropriate
+
+## Java  Exception hierarchy
+
+This is one of the most important concepts for interviews.
+
+In Java, all exceptions and errors come under the `Throwable` class.
 
 
+![[Pasted image 20261213212301.png]]
 
+### **A. Checked Exceptions**
+
+Checked exceptions are checked by the compiler.
+
+You must either:
+
+- Handle them using `try-catch`, or
+- Declare them using `throws` and allow the caller to handle them.
+
+
+Example:
+
+```
+import java.io.*;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        FileReader file = new FileReader("data.txt");
+    }
+}
+```
+
+Compilation error because `FileReader` can throw the checked exception `FileNotFoundException`.
+
+We can handle it:
+
+```
+import java.io.*;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        try {
+            FileReader file = new FileReader("data.txt");
+        }
+        catch (FileNotFoundException e) {
+            System.out.println("File not found");
+        }
+    }
+}
+```
+
+Other common checked exceptions:
+
+|Exception|Typical situation|
+|---|---|
+|`IOException`|Input/output operation failure|
+|`FileNotFoundException`|File cannot be opened|
+|`SQLException`|Database operation failure|
+|`ClassNotFoundException`|Requested class cannot be found by loading mechanism|
+|`InterruptedException`|A thread is interrupted while waiting or sleeping|
 
 
 
