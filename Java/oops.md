@@ -13537,6 +13537,55 @@ public class Main {
 }
 ```
 
+Output:
+
+```
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+```
+
+What happened?
+
+1. Java executes `int a = 10`.
+2. Java executes `int b = 0`.
+3. Java tries to divide 10 by 0.
+4. An `ArithmeticException` occurs.
+5. Normal execution of the method stops.
+6. The remaining statements are skipped because the exception is not handled.
+
+This is where exception handling becomes useful.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
