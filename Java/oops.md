@@ -13666,7 +13666,7 @@ Other examples:
 | Feature                       | Checked                                                     | Unchecked                                  |
 | ----------------------------- | ----------------------------------------------------------- | ------------------------------------------ |
 | Checked by compiler           | Yes                                                         | No                                         |
-| Handling/declaration required | Yes                                                         | No                                         |
+| Handling/declaration required | Yes                                                         | optional                                   |
 | Parent category               | `Exception` (excluding RuntimeException and its subclasses) | `RuntimeException` and its subclasses      |
 | Typical cause                 | External conditions                                         | Programming mistakes or invalid operations |
 | Example                       | IOException                                                 | NullPointerException                       |
@@ -13680,110 +13680,112 @@ It checks Java syntax, types, and language rules, including whether checked exce
 A program can compile successfully and still fail at runtime.
 
 
+## **try-catch block**
 
+The `try-catch` block is used to handle exceptions.
 
+Syntax:
 
+```
+try {
+    // Code that may throw an exception
+}
+catch (ExceptionType e) {
+    // Exception handling code
+}
+```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## Note
-**Once an exception occurs inside a** `try` **block, the remaining statements inside that** `try` **block are skipped.** Even if you write three different `catch` blocks, execution doesn't resume from where the exception occurred.
-
-Let's understand with an example.
-
-### **Example 1: Three statements, three exceptions**
+Example:
 
 ```
 public class Main {
+
     public static void main(String[] args) {
 
         try {
-            System.out.println("Statement 1");
-            int a = 10 / 0;  // ArithmeticException
-
-            System.out.println("Statement 2");
-            int[] arr = new int[2];
-            System.out.println(arr[5]); // ArrayIndexOutOfBoundsException
-
-            System.out.println("Statement 3");
-            String s = null;
-            System.out.println(s.length()); // NullPointerException
+            int result = 10 / 0;
+            System.out.println(result);
         }
-
         catch (ArithmeticException e) {
-            System.out.println("Arithmetic Exception");
-        }
-
-        catch (ArrayIndexOutOfBoundsException e) {
-            System.out.println("Array Index Exception");
-        }
-
-        catch (NullPointerException e) {
-            System.out.println("Null Pointer Exception");
+            System.out.println("Division by zero is not allowed");
         }
     }
 }
 ```
 
-**Output:**
+### **How does execution work?**
 
-```
-Statement 1
-Arithmetic Exception
-```
+1. Java enters the `try` block.
+2. It executes statements normally until an exception occurs.
+3. When an exception occurs, the remaining statements in that `try` block are skipped.
+4. Java searches for a matching catch block.
+5. The matching catch block executes.
+6. Execution continues after the catch block.
 
-#### **Why?**
 
-1. Statement 1 executes successfully.
-2. `10 / 0` throws an `ArithmeticException`.
-3. JVM immediately stops executing the remaining statements in the `try` block.
-4. JVM searches for a matching `catch` block.
-5. The `ArithmeticException` catch block executes.
-6. The other catch blocks are skipped.
+### **Your important doubt: What if three statements throw three different exceptions?**
 
-### **Example 2: What if you want all three exceptions to be handled?**
-
-You need separate `try-catch` blocks.
+Consider:
 
 ```
 public class Main {
+
+    public static void main(String[] args) {
+
+        try {
+            int a = 10 / 0;             // ArithmeticException
+            int[] arr = new int[3];
+            System.out.println(arr[5]); // ArrayIndexOutOfBoundsException
+            String s = null;
+            System.out.println(s.length()); // NullPointerException
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Arithmetic exception");
+        }
+        catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Array exception");
+        }
+        catch (NullPointerException e) {
+            System.out.println("Null exception");
+        }
+    }
+}
+```
+
+Output:
+
+```
+Arithmetic exception
+```
+
+**Why don't all three catch blocks execute?**
+
+Because the first statement throws `ArithmeticException`.
+
+The remaining statements inside the `try` block are skipped. Java executes only the matching catch block.
+
+The other two exceptions never occur because their statements are never reached.
+
+If you want to handle all three independently, use separate `try-catch` blocks:
+
+```
+public class Main {
+
     public static void main(String[] args) {
 
         try {
             int a = 10 / 0;
         }
         catch (ArithmeticException e) {
-            System.out.println("Arithmetic Exception");
+            System.out.println("Arithmetic exception");
         }
 
         try {
-            int[] arr = new int[2];
+            int[] arr = new int[3];
             System.out.println(arr[5]);
         }
         catch (ArrayIndexOutOfBoundsException e) {
-            System.out.println("Array Index Exception");
+            System.out.println("Array exception");
         }
 
         try {
@@ -13791,29 +13793,32 @@ public class Main {
             System.out.println(s.length());
         }
         catch (NullPointerException e) {
-            System.out.println("Null Pointer Exception");
+            System.out.println("Null exception");
         }
     }
 }
 ```
 
-**Output:**
+Output:
 
 ```
-Arithmetic Exception
-Array Index Exception
-Null Pointer Exception
+Arithmetic exception
+Array exception
+Null exception
 ```
+
+Now each `try` block is independent, so all three failures can be encountered and handled.
+
 
 ### **Remember this interview concept**
 
-|Situation|Behaviour|
-|---|---|
-|Exception occurs in `try`|Remaining statements in that try are skipped|
-|Matching `catch` found|That catch executes|
-|Multiple catch blocks|Only the matching catch executes|
-|After catch execution|Execution continues after the try-catch structure|
-|Want to handle multiple independent exceptions|Use separate try-catch blocks|
+| Situation                                      | Behaviour                                         |
+| ---------------------------------------------- | ------------------------------------------------- |
+| Exception occurs in `try`                      | Remaining statements in that try are skipped      |
+| Matching `catch` found                         | That catch executes                               |
+| Multiple catch blocks                          | Only the matching catch executes                  |
+| After catch execution                          | Execution continues after the try-catch structure |
+| Want to handle multiple independent exceptions | Use separate try-catch blocks                     |
 
 **One important point:** Multiple `catch` blocks are designed to handle different possible exceptions, not multiple exceptions occurring sequentially in the same `try` block.
 
@@ -13841,3 +13846,4 @@ catch (Exception e) {
 Compilation error
 
 In Java, every `catch` must immediately follow the `try` block it belongs to (or another catch/finally belonging to that same try).
+
