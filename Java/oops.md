@@ -13513,6 +13513,12 @@ Don't confuse these two:
 Also, not every runtime failure is technically an exception. Java has `Error` subclasses too, such as `OutOfMemoryError` and `StackOverflowError`.
 
 
+## runtimerrors
+
+
+
+
+
 # Exception handling
 
 
@@ -13555,6 +13561,8 @@ What happened?
 This is where exception handling becomes useful.
 
 Exception handling allows us to handle certain failures and continue execution where appropriate
+
+
 
 ## Java  Exception hierarchy
 
@@ -13619,9 +13627,57 @@ Other common checked exceptions:
 |`SQLException`|Database operation failure|
 |`ClassNotFoundException`|Requested class cannot be found by loading mechanism|
 |`InterruptedException`|A thread is interrupted while waiting or sleeping|
+### **B. Unchecked Exceptions**
 
+Unchecked exceptions are not checked by the compiler.
 
+They generally represent programming mistakes or invalid operations.
 
+Example:
+
+```
+public class Main {
+
+    public static void main(String[] args) {
+
+        int a = 10 / 0;
+
+    }
+}
+```
+
+This compiles successfully but throws `ArithmeticException` at runtime.
+
+Other examples:
+
+|Exception|Typical situation|
+|---|---|
+|`NullPointerException`|Accessing a member through null|
+|`ArithmeticException`|Invalid arithmetic operation|
+|`ArrayIndexOutOfBoundsException`|Accessing an invalid array index|
+|`NumberFormatException`|Invalid string-to-number conversion|
+|`ClassCastException`|Invalid runtime type cast|
+|`IllegalArgumentException`|Passing an invalid argument|
+
+**Important:** All subclasses of `RuntimeException` are unchecked exceptions.
+
+##  Checked vs Unchecked Exceptions
+
+| Feature                       | Checked                                                     | Unchecked                                  |
+| ----------------------------- | ----------------------------------------------------------- | ------------------------------------------ |
+| Checked by compiler           | Yes                                                         | No                                         |
+| Handling/declaration required | Yes                                                         | No                                         |
+| Parent category               | `Exception` (excluding RuntimeException and its subclasses) | `RuntimeException` and its subclasses      |
+| Typical cause                 | External conditions                                         | Programming mistakes or invalid operations |
+| Example                       | IOException                                                 | NullPointerException                       |
+
+One important correction to a common misunderstanding:
+
+**The compiler does not check whether your program will have runtime errors.**
+
+It checks Java syntax, types, and language rules, including whether checked exceptions are handled or declared.
+
+A program can compile successfully and still fail at runtime.
 
 
 
