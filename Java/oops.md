@@ -13513,16 +13513,8 @@ Don't confuse these two:
 Also, not every runtime failure is technically an exception. Java has `Error` subclasses too, such as `OutOfMemoryError` and `StackOverflowError`.
 
 
-## runtimerrors
-
-
-
-
 
 # Exception handling
-
-
-
 
 ## Exception
 
@@ -13626,7 +13618,7 @@ Exception has two important categories:
 |Checked exceptions|Compiler forces you to handle or declare them.|
 |Unchecked exceptions|Compiler does not force you to handle them.|
 
-### **A. Checked Exceptions**
+#### **A. Checked Exceptions**
 
 Examples:
 
@@ -13636,7 +13628,7 @@ Examples:
 - ClassNotFoundException
 - InterruptedException
 
-### **B. Unchecked Exceptions**
+#### **B. Unchecked Exceptions**
 
 These are subclasses of `RuntimeException`.
 
@@ -14205,6 +14197,7 @@ Remember: Avoid `return` inside `finally` because it can suppress a pending exce
 
 In Java, you can catch an `Error` using a normal `try-catch` block because `Error` extends `Throwable`.
 
+errors with throw
 ### **Example**
 
 ```
@@ -14274,6 +14267,46 @@ Important
 Although Java allows you to catch Errors, you generally should not catch them to attempt normal recovery. Errors often indicate serious JVM or resource problems, such as memory exhaustion.
 
 **Remember:** Catching an Error is legal. Recovering safely from an Error is a different matter.
+
+### throws with error
+
+```
+public class Main {
+
+    static void method() throws OutOfMemoryError {
+        throw new OutOfMemoryError("Memory exhausted");
+    }
+
+    public static void main(String[] args) {
+        try {
+            method();
+        }
+        catch (OutOfMemoryError e) {
+            System.out.println("Error caught");
+        }
+    }
+}
+```
+
+This compiles and runs.
+
+ **Why?**
+
+Because:
+
+- `throws` can declare any subclass of `Throwable`.
+- Checked exceptions must be caught or declared
+- Unchecked exceptions and Errors do not need to be caught or declared.
+
+**Interview takeaway**
+
+|Type|Can use `throws`?|Must declare?|
+|---|---|---|
+|Checked Exception|Yes|Yes, if not caught|
+|RuntimeException|Yes|No|
+|Error|Yes|No|
+
+**Important:** `throws` declares that a method may propagate an Error. It does not handle the Error.
 
 ## throw vs throws
 
