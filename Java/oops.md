@@ -13758,7 +13758,7 @@ Other examples:
 
 **Important:** All subclasses of `RuntimeException` are unchecked exceptions.
 
-##  Checked vs Unchecked Exceptions
+###  Checked vs Unchecked Exceptions
 
 | Feature                       | Checked                                                     | Unchecked                                  |
 | ----------------------------- | ----------------------------------------------------------- | ------------------------------------------ |
@@ -14809,14 +14809,90 @@ If you **neither catch nor declare a checked exception using** `throws`, Java pr
 
 
 
+If its unchecked exception then it is not mandatory to use throws keyword same for errors because its subclasses are unchecked
 
 
 
 
+### Note
 
+**Rule 1:** `throws` **does not mean an exception will definitely occur.**
+It only declares that the method may throw that exception.
 
+**Rule 2:** `throws` **does not handle exceptions.**
+It only declares or passes the responsibility to the caller.
 
+**Rule 3: A method can declare an exception without explicitly throwing it.**
 
+```
+static void display() throws IOException {
+    System.out.println("Hello");
+}
+```
+
+This is legal, even though no exception is thrown in the method body.
+
+**Rule 4: Constructors can also use** `throws`**.**
+
+```
+import java.io.*;
+
+class Student {
+
+    Student() throws IOException {
+        FileReader file = new FileReader("data.txt");
+    }
+}
+```
+
+**Rule 5: The** `main()` **method can also declare** `throws`**.**
+
+```
+public static void main(String[] args) throws IOException {
+    // Code
+}
+```
+
+If an exception remains unhandled, it can propagate out of `main()` and terminate the application.
+
+####   `throws` **and method overriding**
+
+This is an interview-level concept.
+
+When overriding a method:
+
+- The overriding method can declare the same checked exception.
+    
+- It can declare a narrower checked exception.
+    
+- It cannot declare a broader checked exception than the overridden method.
+    
+- It can omit the exception declaration.
+    
+- These restrictions do not apply in the same way to unchecked exceptions.
+    
+
+Example:
+
+```
+import java.io.*;
+
+class Parent {
+    void display() throws IOException {
+    }
+}
+
+class Child extends Parent {
+
+    @Override
+    void display() throws FileNotFoundException {
+    }
+}
+```
+
+This is valid because `FileNotFoundException` is a subclass of `IOException`.
+
+But declaring `throws Exception` in the Child method would be invalid because `Exception` is broader than IOException
 
 
 
