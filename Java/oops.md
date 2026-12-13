@@ -14239,3 +14239,29 @@ Program continues
 #### **Interview definition**
 
 `throw` **is a Java keyword used to explicitly throw an exception object, disrupting the normal flow of program execution and transferring control to the appropriate exception handler.**
+
+### throws
+
+`throws` is used in a method declaration to specify exceptions that the method may propagate to its caller.
+
+```
+import java.io.*;
+
+public class Main {
+
+    static void readFile() throws IOException {
+
+        FileReader file = new FileReader("data.txt");
+    }
+
+    public static void main(String[] args) {
+
+        try {
+            readFile();
+        }
+        catch (IOException e) {
+            System.out.println("File error");
+        }
+    }
+}
+```
