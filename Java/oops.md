@@ -14862,15 +14862,11 @@ This is an interview-level concept.
 When overriding a method:
 
 - The overriding method can declare the same checked exception.
-    
-- It can declare a narrower checked exception.
-    
+- It can  declare a narrower checked exception.
 - It cannot declare a broader checked exception than the overridden method.
-    
 - It can omit the exception declaration.
-    
 - These restrictions do not apply in the same way to unchecked exceptions.
-    
+
 
 Example:
 
@@ -14892,32 +14888,7 @@ class Child extends Parent {
 
 This is valid because `FileNotFoundException` is a subclass of `IOException`.
 
-But declaring `throws Exception` in the Child method would be invalid because `Exception` is broader than IOException
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+But declaring `throws Exception` in the Child method would be invalid because `Exception` is broader than `IOException`.
 
 
 ## Custom exceptions
