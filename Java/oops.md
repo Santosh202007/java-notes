@@ -13505,3 +13505,28 @@ Null Pointer Exception
 |Want to handle multiple independent exceptions|Use separate try-catch blocks|
 
 **One important point:** Multiple `catch` blocks are designed to handle different possible exceptions, not multiple exceptions occurring sequentially in the same `try` block.
+
+### **What if you write all three try blocks first and all catch blocks afterward?**
+
+You cannot do this:
+
+```
+try {
+    // First operation
+}
+
+try {
+    // Second operation
+}
+
+catch (ArithmeticException e) {
+    // Handle exception
+}
+catch (Exception e) {
+    // Handle exception
+}
+```
+
+Compilation error
+
+In Java, every `catch` must immediately follow the `try` block it belongs to (or another catch/finally belonging to that same try).
