@@ -14534,3 +14534,65 @@ It can propagate up the call stack until:
 - A matching catch block handles it.
 - Or it reaches the JVM without being handled, resulting in abnormal termination
 
+##### **Case 2: Checked exception**
+
+```
+import java.io.*;
+
+public class Main {
+
+    static void method3() throws IOException {
+        throw new IOException("File problem");
+    }
+
+    static void method2() throws IOException {
+        method3();
+    }
+
+    static void method1() throws IOException {
+        method2();
+    }
+
+    public static void main(String[] args) throws IOException {
+        method1();
+    }
+}
+```
+
+**Expected output (simplified):**
+
+```
+Exception in thread "main" java.io.IOException: File problem
+    at Main.method3(Main.java:6)
+    at Main.method2(Main.java:10)
+    at Main.method1(Main.java:14)
+    at Main.main(Main.java:18)
+```
+
+**Why do we need** `throws` **in every method?**
+
+Because `IOException` is a checked exception.
+
+Java checks at compile time whether checked exceptions are handled or declared.
+
+Here's what happens:
+
+1. `method3()` throws IO Exception.
+2. `method3()` declares `throws IOException`, so the compiler allows it.
+3. `method2()` calls `method3()`. It must either catch IO Exception or declare `throws IOException`
+4. The same rule applies to `method1()`.
+5. `main()` also declares `throws IOException`, so the compiler allows the exception to propagate to the JVM.
+
+Compiles successfully
+
+If you **neither catch nor declare a checked exception using** `throws`, Java produces a **compilation error**.
+
+
+## Custom exceptions
+
+Java provides many built-in exceptions, but sometimes your application needs its own exception types.
+
+For example, imagine a banking application. Java doesn't provide a built-in `InsufficientBalanceException` specifically for your business rule.
+
+We can create one.
+
