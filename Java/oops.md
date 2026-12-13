@@ -14855,40 +14855,152 @@ public static void main(String[] args) throws IOException {
 
 If an exception remains unhandled, it can propagate out of `main()` and terminate the application.
 
-####   `throws` **and method overriding**
+### `throws` and Method Overriding
 
-This is an interview-level concept.
+#### The rule
 
-When overriding a method:
+> The overriding method may throw the **same** checked exception, a **subclass** of it, or **nothing**. It may never throw a **broader** or a **new, unrelated** checked exception.
 
-- The overriding method can declare the same checked exception.
-- It can  declare a narrower checked exception.
-- It cannot declare a broader checked exception than the overridden method.
-- It can omit the exception declaration.
-- These restrictions do not apply in the same way to unchecked exceptions.
+Unchecked exceptions (`RuntimeException`, `Error` and their subclasses) have no restriction at all.
 
+#### Why this rule exists
 
-Example:
+Java decides what the caller must handle based on the **reference type**, not the object type.
 
+java
+
+```java
+Parent p = new Child();
+p.display();   // compiler checks Parent's throws clause
 ```
+
+The caller only prepared for what `Parent.display()` declares. If `Child` could throw something broader or unrelated, the caller would face a checked exception it never handled, and that would break polymorphism. So the compiler blocks it.
+
+#### Case table (parent declares `throws IOException`)
+
+|Child declares|Valid?|Reason|
+|---|---|---|
+|`throws IOException`|Yes|Same|
+|`throws FileNotFoundException`|Yes|Subclass (narrower)|
+|nothing|Yes|Fewer exceptions is always safe|
+|`throws Exception`|No|Broader|
+|`throws SQLException`|No|New, unrelated checked exception|
+|`throws ArithmeticException`|Yes|Unchecked, no restriction|
+|`throws IOException, SQLException`|No|`SQLException` is new|
+
+#### Parent declares nothing
+
+java
+
+```java
+class Parent {
+    void display() { }
+}
+
+class Child extends Parent {
+    void display() throws IOException { }   // compile error
+}
+```
+
+If the parent declares no checked exception, the child cannot declare any checked exception. It can still declare unchecked ones.
+
+#### Parent declares multiple exceptions
+
+java
+
+```java
+class Parent {
+    void display() throws IOException, SQLException { }
+}
+
+class Child extends Parent {
+    void display() throws FileNotFoundException { }   // valid
+}
+```
+
+The child may declare any subset, or subclasses of them.
+
+#### Full working example
+
+java
+
+```java
 import java.io.*;
 
 class Parent {
     void display() throws IOException {
+        System.out.println("Parent display");
     }
 }
 
 class Child extends Parent {
-
     @Override
-    void display() throws FileNotFoundException {
+    void display() throws FileNotFoundException {   // narrower, valid
+        System.out.println("Child display");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Parent p = new Parent();
+        Parent c = new Child();
+
+        try {
+            p.display();
+            c.display();   // must still handle IOException, because the reference type is Parent
+        } catch (IOException e) {
+            System.out.println("Handled");
+        }
     }
 }
 ```
 
-This is valid because `FileNotFoundException` is a subclass of `IOException`.
+Output:
 
-But declaring `throws Exception` in the Child method would be invalid because `Exception` is broader than `IOException`.
+```
+Parent display
+Child display
+```
+
+**Key point:** `c.display()` is called through a `Parent` reference, so the compiler forces you to handle `IOException`, even though `Child` only declares `FileNotFoundException`.
+
+If the reference type were `Child` instead:
+
+java
+
+```java
+Child c = new Child();
+c.display();   // only FileNotFoundException needs handling
+```
+
+#### Invalid example
+
+java
+
+```java
+class Parent {
+    void display() throws IOException { }
+}
+
+class Child extends Parent {
+    @Override
+    void display() throws Exception { }   // compile error: Exception is broader than IOException
+}
+```
+
+Error message: _overridden method does not throw Exception_.
+
+#### Related points
+
+- **Constructors are not overridden**, so this rule doesn't apply. But a subclass constructor must declare (or the class must handle) any checked exception that the superclass constructor declares, because it calls `super()` implicitly.
+- **Interface methods** follow the same rule. An implementing class cannot throw broader or new checked exceptions than the interface method declares.
+- **`static` methods** are hidden, not overridden, and **`private` methods** aren't inherited, so this rule doesn't apply to either.
+- **Overriding can remove `throws` entirely**, but the child cannot add one the parent didn't have (for checked exceptions).
+
+#### Quick memory trick
+
+Think of the parent's `throws` clause as a **promise to the caller**. The child can keep the promise, narrow it, or drop it, but it cannot break it.
+
 
 
 - **Catching a checked exception that the `try` block can never throw is a compile error.** For example, `catch (IOException e)` around code that doesn't throw it fails to compile. `Exception` and `Throwable` are exempt.
@@ -14969,13 +15081,10 @@ Insufficient balance
 Notice the relationship:
 
 - `extends Exception` makes it a checked exception.
-    
 - `throws` declares that the method may propagate it.
-    
 - `throw` actually throws the exception.
-    
 - `super(message)` passes the message to the parent exception constructor.
-    
+
 
 ### **B. Custom unchecked exception**
 
