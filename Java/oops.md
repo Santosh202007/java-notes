@@ -13397,6 +13397,11 @@ We will learn about more of the functional interfaces later runnable, callable e
 
 # Exception handling
 
+
+
+
+
+
 ## Note
 **Once an exception occurs inside a** `try` **block, the remaining statements inside that** `try` **block are skipped.** Even if you write three different `catch` blocks, execution doesn't resume from where the exception occurred.
 
