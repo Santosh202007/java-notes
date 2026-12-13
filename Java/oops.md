@@ -14099,3 +14099,74 @@ Remember: Avoid `return` inside `finally` because it can suppress a pending exce
 ## throw vs throws
 
 They sound similar but have different purposes.
+
+### **A. throw**
+
+`throw` is used to explicitly throw an exception.
+
+```
+public class Main {
+
+    public static void main(String[] args) {
+
+        int age = 15;
+
+        if (age < 18) {
+            throw new ArithmeticException("Not eligible");
+        }
+
+        System.out.println("Eligible");
+    }
+}
+```
+
+Output:
+
+```
+Exception in thread "main" java.lang.ArithmeticException: Not eligible
+```
+
+Here, we are manually creating and throwing an exception object.
+
+Syntax:
+
+```
+throw new ExceptionType("Message");
+```
+
+When the `throw` keyword is used, Java **explicitly throws an exception object**, interrupting the normal flow of execution.
+
+Here's what happens step by step:
+
+1. An exception object is created or an existing exception object is selected.
+2. The `throw` statement throws that object.
+3. Normal execution of the current block stops immediately.
+4. Java searches for a matching `catch` block.
+5. If a matching `catch` is found, it handles the exception. Otherwise, the exception propagates to the calling method.
+6. If nobody handles it, the thread terminates with an uncaught exception
+
+#### **Example**
+
+```
+public class Main {
+    public static void main(String[] args) {
+
+        System.out.println("Start");
+
+        throw new ArithmeticException("Invalid operation");
+
+        // System.out.println("End"); // Unreachable code
+    }
+}
+```
+
+**Output:**
+
+```
+Start
+Exception in thread "main" java.lang.ArithmeticException: Invalid operation
+```
+
+#### **Interview definition**
+
+`throw` **is a Java keyword used to explicitly throw an exception object, disrupting the normal flow of program execution and transferring control to the appropriate exception handler.**
