@@ -13567,9 +13567,100 @@ Exception handling allows us to handle certain failures and continue execution w
 ## Java  Exception hierarchy
 
 In Java, **all exceptions and errors originate from the** `Throwable` **class**, which is the root class of Java's exception-handling hierarchy.
+![[Pasted image 20261213231825.png]]
+
+```
+                         Object
+                            |
+                        Throwable(root of hierarchy)
+                            |
+              +-------------+-------------+
+              |                           |
+          Exception                     Error
+              |                           |
+       +------+-------+             Common Errors
+       |              |                  |
+   Checked       RuntimeException       +-- OutOfMemoryError
+  Exceptions         (Unchecked)        +-- StackOverflowError
+       |              |                 +-- VirtualMachineError
+       |              |                 +-- AssertionError
+       |              |                 +-- NoClassDefFoundError
+       |              |                 +-- ExceptionInInitializerError
+       |              |
+       |              +-- NullPointerException
+       |              +-- ArithmeticException
+       |              +-- ArrayIndexOutOfBoundsException
+       |              +-- NumberFormatException
+       |              +-- ClassCastException
+       |              +-- IllegalArgumentException
+       |              +-- IllegalStateException
+       |
+       +-- IOException
+       |      |
+       |      +-- FileNotFoundException
+       |      +-- EOFException
+       |
+       +-- SQLException
+       +-- ClassNotFoundException
+       +-- InterruptedException
+```
+
+## **1. Throwable**
+
+`Throwable` is the superclass of all classes that can be thrown using the `throw` keyword and caught using `catch`.
+
+It has two direct subclasses:
+
+1. Exception
+2. Error
 
 
+## **2. Exception**
 
+Exceptions represent conditions that an application might want to handle.
+
+Exception has two important categories:
+
+|Category|Meaning|
+|---|---|
+|Checked exceptions|Compiler forces you to handle or declare them.|
+|Unchecked exceptions|Compiler does not force you to handle them.|
+
+### **A. Checked Exceptions**
+
+Examples:
+
+- IOException
+- FileNotFoundException
+- SQLException
+- ClassNotFoundException
+- InterruptedException
+
+### **B. Unchecked Exceptions**
+
+These are subclasses of `RuntimeException`.
+
+Examples:
+
+- NullPointerException
+- ArithmeticException
+- ArrayIndexOutOfBoundsException
+- NumberFormatException
+- ClassCastException
+- IllegalArgumentException
+
+## **3. Error**
+
+Errors represent serious problems generally outside the application's ability to recover from normally.
+
+Examples:
+
+- OutOfMemoryError
+- StackOverflowError
+- VirtualMachineError
+- AssertionError
+
+Errors are also unchecked because the compiler doesn't force you to handle or declare them.
 
 
 
