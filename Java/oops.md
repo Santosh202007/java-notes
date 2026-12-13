@@ -14891,6 +14891,13 @@ This is valid because `FileNotFoundException` is a subclass of `IOException`.
 But declaring `throws Exception` in the Child method would be invalid because `Exception` is broader than `IOException`.
 
 
+- **Catching a checked exception that the `try` block can never throw is a compile error.** For example, `catch (IOException e)` around code that doesn't throw it fails to compile. `Exception` and `Throwable` are exempt.
+- **Constructors and inheritance.** A subclass constructor must declare any checked exceptions the superclass constructor declares.
+- **`throw` accepts any `Throwable` object.** `throw new X()` works, `throw null` gives a `NullPointerException`, and code after a `throw` is unreachable (compile error).
+- **Multiple exceptions in `throws`:** `void f() throws IOException, SQLException` (comma-separated). Your table mentions it, but a one-line example would help.
+- **Custom exceptions:** add a second constructor `(String message, Throwable cause)` for exception chaining, and mention `serialVersionUID`.
+- **Rethrowing and wrapping:** catching a checked exception and throwing it as a `RuntimeException`. This is a very common real-world pattern.
+
 ## Custom exceptions
 
 Java provides many built-in exceptions, but sometimes your application needs its own exception types.
@@ -14899,3 +14906,117 @@ For example, imagine a banking application. Java doesn't provide a built-in `Ins
 
 We can create one.
 
+### **A. Custom checked exception**
+
+Extend `Exception`.
+
+```
+class InsufficientBalanceException extends Exception {
+
+    public InsufficientBalanceException(String message) {
+        super(message);
+    }
+}
+```
+
+Usage:
+
+```
+class BankAccount {
+
+    int balance = 5000;
+
+    void withdraw(int amount)
+            throws InsufficientBalanceException {
+
+        if (amount > balance) {
+            throw new InsufficientBalanceException(
+                "Insufficient balance"
+            );
+        }
+
+        balance -= amount;
+        System.out.println("Withdrawal successful");
+    }
+}
+```
+
+Main class:
+
+```
+public class Main {
+
+    public static void main(String[] args) {
+
+        BankAccount account = new BankAccount();
+
+        try {
+            account.withdraw(7000);
+        }
+        catch (InsufficientBalanceException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+```
+
+Output:
+
+```
+Insufficient balance
+```
+
+Notice the relationship:
+
+- `extends Exception` makes it a checked exception.
+    
+- `throws` declares that the method may propagate it.
+    
+- `throw` actually throws the exception.
+    
+- `super(message)` passes the message to the parent exception constructor.
+    
+
+### **B. Custom unchecked exception**
+
+Extend `RuntimeException`.
+
+```
+class InvalidAgeException extends RuntimeException {
+
+    public InvalidAgeException(String message) {
+        super(message);
+    }
+}
+```
+
+Usage:
+
+```
+class User {
+
+    void register(int age) {
+
+        if (age < 18) {
+            throw new InvalidAgeException("Age must be 18 or above");
+        }
+
+        System.out.println("Registration successful");
+    }
+}
+```
+
+You don't have to catch or declare `InvalidAgeException`.
+
+### **Checked vs unchecked custom exceptions**
+
+|Custom exception extends|Type|Handling required?|
+|---|---|---|
+|`Exception`|Checked|Catch or declare|
+|`RuntimeException`|Unchecked|No|
+
+**When should you use each?**
+
+- Checked: When the caller is expected to handle a recoverable condition.
+
+- Unchecked: When the problem represents invalid input, a violated precondition, or a programming/business-rule error that the caller isn't forced to catch.
