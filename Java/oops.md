@@ -13566,14 +13566,18 @@ Exception handling allows us to handle certain failures and continue execution w
 
 ## Java  Exception hierarchy
 
-This is one of the most important concepts for interviews.
-
-In Java, all exceptions and errors come under the `Throwable` class.
+In Java, **all exceptions and errors originate from the** `Throwable` **class**, which is the root class of Java's exception-handling hierarchy.
 
 
-![[Pasted image 20261213212301.png]]
 
-### **A. Checked Exceptions**
+
+
+
+
+
+
+
+## **A. Checked Exceptions**
 
 Checked exceptions are checked by the compiler.
 
@@ -13627,7 +13631,7 @@ Other common checked exceptions:
 |`SQLException`|Database operation failure|
 |`ClassNotFoundException`|Requested class cannot be found by loading mechanism|
 |`InterruptedException`|A thread is interrupted while waiting or sleeping|
-### **B. Unchecked Exceptions**
+## **B. Unchecked Exceptions**
 
 Unchecked exceptions are not checked by the compiler.
 
@@ -14586,6 +14590,50 @@ Here's what happens:
 Compiles successfully
 
 If you **neither catch nor declare a checked exception using** `throws`, Java produces a **compilation error**.
+
+|`throw`|`throws`|
+|---|---|
+|Used to explicitly throw an exception.|Used to declare possible exceptions.|
+|Used inside a method or block.|Used in a method or constructor declaration.|
+|Followed by an exception object.|Followed by exception class names.|
+|Throws one exception object at a time.|Can declare multiple exception types.|
+|Transfers control to exception handling.|Passes responsibility to the caller.|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ## Custom exceptions
