@@ -15501,3 +15501,214 @@ This is one of the advantages of try-with-resources over a naive `try-finally` i
 | More boilerplate                    | Cleaner code                                 |
 | Manual null checks may be needed    | No manual null check for declared resources  |
 | More complicated exception handling | Supports suppressed exceptions automatically |
+
+## Methods of exception class
+When you catch an exception, you receive an **exception object** through the catch variable.
+
+That object provides useful methods to retrieve information about the exception, understand where it occurred, and debug the problem.
+
+### **1. Important methods of the Exception object**
+
+|Method|Purpose|
+|---|---|
+|`getMessage()`|Returns the exception message.|
+|`toString()`|Returns the exception class name and message.|
+|`printStackTrace()`|Prints exception details and the stack trace.|
+|`getCause()`|Returns the underlying cause, if present.|
+|`getStackTrace()`|Returns an array of stack trace elements.|
+
+### **2. Complete code example**
+
+```
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            int result = 10 / 0;
+        }
+        catch (ArithmeticException e) {
+
+            System.out.println("Message: " + e.getMessage());
+
+            System.out.println("To String: " + e.toString());
+
+            System.out.println("Stack Trace:");
+            e.printStackTrace();
+
+            System.out.println("Cause: " + e.getCause());
+
+            System.out.println("Stack Trace Elements:");
+            for (StackTraceElement element : e.getStackTrace()) {
+                System.out.println(element);
+            }
+        }
+    }
+}
+```
+
+
+### **3. Output**
+
+The output on standard error and standard output may appear in a different order because `printStackTrace()` writes to standard error (`System.err`).
+
+Typical output:
+
+```
+Message: / by zero
+
+To String: java.lang.ArithmeticException: / by zero
+
+Stack Trace:
+java.lang.ArithmeticException: / by zero
+    at Main.main(Main.java:5)
+
+Cause: null
+
+Stack Trace Elements:
+Main.main(Main.java:5)
+```
+
+_The line number depends on where the exception occurs in your source file._
+
+### **4. Explanation of each method**
+
+#### **A.** `getMessage()`
+
+Returns only the exception message.
+
+```
+catch (ArithmeticException e) {
+    System.out.println(e.getMessage());
+}
+```
+
+Output:
+
+```
+/ by zero
+```
+
+#### **B.** `toString()`
+
+Returns the exception class name along with its message.
+
+```
+catch (ArithmeticException e) {
+    System.out.println(e.toString());
+}
+```
+
+Output:
+
+```
+java.lang.ArithmeticException: / by zero
+```
+
+#### **C.** `printStackTrace()`
+
+Prints the exception name, message, and the method-call path showing where the exception occurred.
+
+```
+catch (ArithmeticException e) {
+    e.printStackTrace();
+}
+```
+
+Output:
+
+```
+java.lang.ArithmeticException: / by zero
+    at Main.main(Main.java:5)
+```
+
+**Why is it useful?**
+
+It helps developers identify:
+
+- Which exception occurred.
+    
+- What caused it.
+    
+- Where it occurred.
+    
+- Which methods were involved in the call sequence.
+    
+
+#### **D.** `getCause()`
+
+Returns the underlying cause of an exception, if one was provided.
+
+```
+public class Main {
+    public static void main(String[] args) {
+
+        Exception original = new Exception("Database connection failed");
+
+        Exception wrapper = new Exception("Application error", original);
+
+        System.out.println(wrapper.getMessage());
+        System.out.println(wrapper.getCause());
+    }
+}
+```
+
+Output:
+
+```
+Application error
+java.lang.Exception: Database connection failed
+```
+
+Here, the database exception is the underlying cause of the application exception.
+
+If no cause is provided, `getCause()` returns `null`.
+
+#### **E.** `getStackTrace()`
+
+Returns an array of `StackTraceElement` objects representing the stack trace.
+
+```
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            int result = 10 / 0;
+        }
+        catch (ArithmeticException e) {
+
+            StackTraceElement[] elements = e.getStackTrace();
+
+            for (StackTraceElement element : elements) {
+                System.out.println(element);
+            }
+        }
+    }
+}
+```
+
+Output:
+
+```
+Main.main(Main.java:5)
+```
+
+Unlike `printStackTrace()`, this method gives you the stack trace elements so you can inspect or process them programmatically.
+
+#### **F. Quick revision**
+
+| Method              | What you get                               |
+| ------------------- | ------------------------------------------ |
+| `getMessage()`      | `/ by zero`                                |
+| `toString()`        | `java.lang.ArithmeticException: / by zero` |
+| `printStackTrace()` | Full exception details and call path       |
+| `getCause()`        | Underlying exception, or `null`            |
+| `getStackTrace()`   | Array of stack trace elements              |
+
+#### **G. Important interview point**
+
+`printStackTrace()` is useful during development and debugging. However, in production applications, developers generally use logging frameworks such as SLF4J with Logback or Log4j instead of relying on `printStackTrace()`.
+
+**Remember:** All these methods are inherited from Java's `Throwable` class, which is the parent class of both `Exception` and `Error`.
+
+
+## Interview questions
