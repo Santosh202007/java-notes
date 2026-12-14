@@ -15101,3 +15101,15 @@ You don't have to catch or declare `InvalidAgeException`.
 
 ## Resources in java
 
+In Java, **resources** are external or system-managed objects that a program uses and must release after use.
+
+Examples include:
+
+- Files (`FileReader`, `FileInputStream`)
+- Database connections (`Connection`)
+- Database statements (`Statement`, `PreparedStatement`)
+- Network connections (`Socket`)
+- Streams (`InputStream`, `OutputStream`)
+
+
+The important thing is that these resources consume system resources such as file handles, memory buffers, database connections, and network sockets.
