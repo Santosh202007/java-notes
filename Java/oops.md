@@ -15099,7 +15099,9 @@ You don't have to catch or declare `InvalidAgeException`.
 
 - Unchecked: When the problem represents invalid input, a violated precondition, or a programming/business-rule error that the caller isn't forced to catch.
 
-## Resources in java
+
+
+### Try with Resources in java
 
 In Java, **resources** are external or system-managed objects that a program uses and must release after use.
 
@@ -15113,3 +15115,6 @@ Examples include:
 
 
 The important thing is that these resources consume system resources such as file handles, memory buffers, database connections, and network sockets.
+
+A resource is an object that uses an external resource and needs to be closed after its work is complete.
+
