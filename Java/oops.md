@@ -15237,7 +15237,7 @@ Java automatically closes the reader when execution leaves the try block.
 
 Automatic resource management
 
-##### Working of Try-With-Resources
+#### 4. Working of Try-With-Resources
 
 1. **Resource Initialization**
     
@@ -15260,7 +15260,7 @@ Automatic resource management
     - If a matching `catch` block exists, it executes.
 
 
-#### **How does Java know which resources to close?**
+#### 5. **How does Java know which resources to close?**
 
 A resource used in try-with-resources must implement either:
 
@@ -15268,6 +15268,7 @@ A resource used in try-with-resources must implement either:
     
 - `Closeable` (which extends `AutoCloseable`)
 
+Both `AutoCloseable` and `Closeable` are interfaces used for automatic resource management in Java.
 
 For example:
 
@@ -15312,6 +15313,77 @@ Resource closed
 ```
 
 Notice that we never explicitly called `close()`.
+
+**The relationship is:**
+
+```
+       AutoCloseable
+             |
+         Closeable
+```
+
+More precisely, `Closeable` **extends** `AutoCloseable`.
+
+##### **1. AutoCloseable**
+
+- Introduced in Java 7.
+    
+- Defines the `close()` method.
+    
+- Allows an object to be used in try-with-resources.
+    
+
+```
+public interface AutoCloseable {
+    void close() throws Exception;
+}
+```
+
+##### **2. Closeable**
+
+- Also used for resource management.
+    
+- Extends `AutoCloseable`.
+    
+- Its `close()` method throws `IOException`.
+
+
+```
+public interface Closeable extends AutoCloseable {
+    void close() throws IOException;
+}
+```
+
+##### **3. Which one does Java call?**
+
+Java calls the resource object's `close()` **method**, not the interfaces themselves.
+
+For example:
+
+```
+try (FileReader reader = new FileReader("data.txt")) {
+    // Read file
+}
+```
+
+`FileReader` implements `Closeable`, which extends `AutoCloseable`.
+
+When the try block finishes, Java automatically invokes:
+
+```
+reader.close();
+```
+
+##### **Remember**
+
+- `AutoCloseable` is the parent interface.
+    
+- `Closeable` is its child interface.
+    
+- Try-with-resources supports both.
+    
+- Java invokes the actual object's `close()` implementation automatically.
+
 
 #### **6. What happens if an exception occurs?**
 
