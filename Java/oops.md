@@ -13186,37 +13186,6 @@ Calculator c = (a, b) -> a + b;
 The target type is `Calculator`.
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Java's built in Functional interfaces
 
 Java provides several ready-made functional interfaces in the `java.util.function` package.
