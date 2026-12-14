@@ -13758,7 +13758,7 @@ Other examples:
 
 **Important:** All subclasses of `RuntimeException` are unchecked exceptions.
 
-###  Checked vs Unchecked Exceptions
+  Checked vs Unchecked Exceptions
 
 | Feature                       | Checked                                                     | Unchecked                                  |
 | ----------------------------- | ----------------------------------------------------------- | ------------------------------------------ |
