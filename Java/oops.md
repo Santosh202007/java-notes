@@ -15118,3 +15118,313 @@ The important thing is that these resources consume system resources such as fil
 
 A resource is an object that uses an external resource and needs to be closed after its work is complete.
 
+For example, when you open a file using `FileReader`, Java opens a resource that should eventually be closed.
+
+```
+FileReader reader = new FileReader("data.txt");
+```
+
+After using it, you should close it:
+
+```
+reader.close();
+```
+
+**Why?** Because resources such as file handles, database connections, and sockets are limited. Leaving them open can cause resource leaks.
+
+## **2. How did we handle resources before try-with-resources?**
+
+Before Java 7, developers commonly used `try-finally`.
+
+Consider this example:
+
+```
+import java.io.*;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+
+        FileReader reader = null;
+
+        try {
+            reader = new FileReader("data.txt");
+
+            int data;
+
+            while ((data = reader.read()) != -1) {
+                System.out.print((char) data);
+            }
+        }
+        finally {
+            if (reader != null) {
+                reader.close();
+            }
+        }
+    }
+```
+### **Understand the execution**
+
+1. Initially, `reader` is `null`.
+2. Inside `try`, we open the file.
+3. We read its contents.
+4. Whether the `try` block completes normally or an exception occurs, the `finally` block executes.
+5. We close the reader if it was successfully initialized.
+
+### **But what was the problem?**
+
+The code works, but it has some disadvantages:
+
+- We need to declare the resource outside the `try` block.
+- We need to check whether it is `null`.
+- We must manually write the closing logic.
+- With multiple resources, the code becomes more complicated.
+- If both the main operation and `close()` throw exceptions, we must deal with both.
+
+This made resource management unnecessarily verbose.
+
+## **3. Try-with-resources — introduced in Java 7**
+
+Java 7 introduced **try-with-resources** to automatically close resources.
+
+Instead of manually closing a resource in `finally`, Java closes it automatically.
+
+Syntax:
+
+```
+try (ResourceType resource = new ResourceType()) {
+    // Use resource
+}
+catch (Exception e) {
+    // Handle exception
+}
+```
+
+### **Example**
+
+```
+import java.io.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        try (FileReader reader = new FileReader("data.txt")) {
+
+            int data;
+
+            while ((data = reader.read()) != -1) {
+                System.out.print((char) data);
+            }
+
+        }
+        catch (IOException e) {
+            System.out.println("File operation failed");
+        }
+    }
+}
+```
+
+That's it!
+
+We didn't write:
+
+```
+reader.close();
+```
+
+Java automatically closes the reader when execution leaves the try block.
+
+Automatic resource management
+
+### Working of Try-With-Resources
+
+1. **Resource Initialization**
+    
+    - The `FileReader` object is created and opened.
+    
+2. **Try Block Executes**
+    
+    - Read or write operations are performed using the resource.
+    
+3. **Automatic Resource Closing**
+    
+    - Java automatically calls the `close()` method when the try block finishes.
+        
+    - This happens even if an exception occurs inside the try block.
+    
+4. **Exception Handling Continues**
+    
+    - After closing the resource, Java checks for a matching `catch` block.
+    
+    - If a matching `catch` block exists, it executes.
+
+
+## **How does Java know which resources to close?**
+
+A resource used in try-with-resources must implement either:
+
+- `AutoCloseable`
+    
+- `Closeable` (which extends `AutoCloseable`)
+    
+
+For example:
+
+```
+public interface AutoCloseable {
+    void close() throws Exception;
+}
+```
+
+When Java encounters a resource in try-with-resources, it automatically invokes its `close()` method when the try block finishes.
+
+You can even create your own resource.
+
+```
+class MyResource implements AutoCloseable {
+
+    void doWork() {
+        System.out.println("Working...");
+    }
+
+    @Override
+    public void close() {
+        System.out.println("Resource closed");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        try (MyResource resource = new MyResource()) {
+            resource.doWork();
+        }
+    }
+}
+```
+
+**Output:**
+
+```
+Working...
+Resource closed
+```
+
+Notice that we never explicitly called `close()`.
+
+## **6. What happens if an exception occurs?**
+
+Consider:
+
+```
+class MyResource implements AutoCloseable {
+
+    @Override
+    public void close() {
+        System.out.println("Resource closed");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        try (MyResource resource = new MyResource()) {
+
+            System.out.println("Inside try");
+
+            int result = 10 / 0;
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Exception handled");
+        }
+    }
+}
+```
+
+**Output:**
+
+```
+Inside try
+Resource closed
+Exception handled
+```
+
+Even though an exception occurred, Java closed the resource before executing the catch block.
+
+## **7. Can we use multiple resources?**
+
+Yes! You can declare multiple resources separated by semicolons.
+
+```
+import java.io.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        try (
+            FileReader reader = new FileReader("input.txt");
+            FileWriter writer = new FileWriter("output.txt")
+        ) {
+
+            int data;
+
+            while ((data = reader.read()) != -1) {
+                writer.write(data);
+            }
+
+        }
+        catch (IOException e) {
+            System.out.println("File operation failed");
+        }
+    }
+}
+```
+
+Both resources are automatically closed.
+
+**Important:** Resources are closed in reverse order of initialization.
+
+Here:
+
+1. `FileReader` is initialized first.
+    
+2. `FileWriter` is initialized second.
+    
+3. `FileWriter` closes first.
+    
+4. `FileReader` closes second.
+    
+
+## **8. What if both the try block and close() throw exceptions?**
+
+This is a very important interview concept: **suppressed exceptions**.
+
+Suppose:
+
+- The try block throws `ArithmeticException`.
+    
+- The resource's `close()` method throws `IOException`.
+    
+
+Which exception takes priority?
+
+The exception from the try block remains the primary exception. The exception from `close()` becomes a suppressed exception.
+
+Java preserves both exceptions rather than simply losing one.
+
+You can retrieve suppressed exceptions using:
+
+```
+e.getSuppressed();
+```
+
+This is one of the advantages of try-with-resources over a naive `try-finally` implementation.
+
+## **9. Before vs After — Comparison**
+
+|Before Java 7|Try-with-resources|
+|---|---|
+|Commonly used try-finally|Uses try-with-resources|
+|Manual `close()` call|Automatic `close()` call|
+|More boilerplate|Cleaner code|
+|Manual null checks may be needed|No manual null check for declared resources|
+|More complicated exception handling|Supports suppressed exceptions automatically|
