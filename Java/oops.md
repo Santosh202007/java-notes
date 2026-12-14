@@ -15099,4 +15099,5 @@ You don't have to catch or declare `InvalidAgeException`.
 
 - Unchecked: When the problem represents invalid input, a violated precondition, or a programming/business-rule error that the caller isn't forced to catch.
 
+## Resources in java
 
