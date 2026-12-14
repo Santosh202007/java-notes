@@ -230,3 +230,23 @@ Essential
 23. What is annotation processing?
     
 24. How does Spring Boot use annotations?
+
+
+
+## **10. Important interview points**
+
+1. Try-with-resources was introduced in Java 7.
+    
+2. It automatically closes resources.
+    
+3. Resources must implement `AutoCloseable` or `Closeable`.
+    
+4. The `close()` method is called even when the try block throws an exception.
+    
+5. Multiple resources can be declared, separated by semicolons.
+    
+6. Resources close in reverse order of initialization.
+    
+7. Suppressed exceptions can be retrieved using `getSuppressed()`.
+    
+8. Resource closing happens before the associated `catch` and `finally` blocks execute.

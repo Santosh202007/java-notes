@@ -15101,7 +15101,9 @@ You don't have to catch or declare `InvalidAgeException`.
 
 
 
-### Try with Resources in java
+## Try with Resources in java
+
+#### 1.Resource
 
 In Java, **resources** are external or system-managed objects that a program uses and must release after use.
 
@@ -15132,7 +15134,7 @@ reader.close();
 
 **Why?** Because resources such as file handles, database connections, and sockets are limited. Leaving them open can cause resource leaks.
 
-## **2. How did we handle resources before try-with-resources?**
+#### **2. How did we handle resources before try-with-resources?**
 
 Before Java 7, developers commonly used `try-finally`.
 
@@ -15162,7 +15164,7 @@ public class Main {
         }
     }
 ```
-### **Understand the execution**
+##### **Understand the execution**
 
 1. Initially, `reader` is `null`.
 2. Inside `try`, we open the file.
@@ -15170,7 +15172,7 @@ public class Main {
 4. Whether the `try` block completes normally or an exception occurs, the `finally` block executes.
 5. We close the reader if it was successfully initialized.
 
-### **But what was the problem?**
+##### **But what was the problem?**
 
 The code works, but it has some disadvantages:
 
@@ -15182,7 +15184,7 @@ The code works, but it has some disadvantages:
 
 This made resource management unnecessarily verbose.
 
-## **3. Try-with-resources — introduced in Java 7**
+#### **3. Try-with-resources — introduced in Java 7**
 
 Java 7 introduced **try-with-resources** to automatically close resources.
 
@@ -15199,7 +15201,7 @@ catch (Exception e) {
 }
 ```
 
-### **Example**
+##### **Example**
 
 ```
 import java.io.*;
@@ -15235,7 +15237,7 @@ Java automatically closes the reader when execution leaves the try block.
 
 Automatic resource management
 
-### Working of Try-With-Resources
+##### Working of Try-With-Resources
 
 1. **Resource Initialization**
     
@@ -15258,14 +15260,14 @@ Automatic resource management
     - If a matching `catch` block exists, it executes.
 
 
-## **How does Java know which resources to close?**
+#### **How does Java know which resources to close?**
 
 A resource used in try-with-resources must implement either:
 
 - `AutoCloseable`
     
 - `Closeable` (which extends `AutoCloseable`)
-    
+
 
 For example:
 
@@ -15311,7 +15313,7 @@ Resource closed
 
 Notice that we never explicitly called `close()`.
 
-## **6. What happens if an exception occurs?**
+#### **6. What happens if an exception occurs?**
 
 Consider:
 
@@ -15350,7 +15352,7 @@ Exception handled
 
 Even though an exception occurred, Java closed the resource before executing the catch block.
 
-## **7. Can we use multiple resources?**
+#### **7. Can we use multiple resources?**
 
 Yes! You can declare multiple resources separated by semicolons.
 
@@ -15392,9 +15394,8 @@ Here:
 3. `FileWriter` closes first.
     
 4. `FileReader` closes second.
-    
 
-## **8. What if both the try block and close() throw exceptions?**
+#### **8. What if both the try block and close() throw exceptions?**
 
 This is a very important interview concept: **suppressed exceptions**.
 
@@ -15403,7 +15404,7 @@ Suppose:
 - The try block throws `ArithmeticException`.
     
 - The resource's `close()` method throws `IOException`.
-    
+
 
 Which exception takes priority?
 
@@ -15419,12 +15420,12 @@ e.getSuppressed();
 
 This is one of the advantages of try-with-resources over a naive `try-finally` implementation.
 
-## **9. Before vs After — Comparison**
+#### **9. Before vs After — Comparison**
 
-|Before Java 7|Try-with-resources|
-|---|---|
-|Commonly used try-finally|Uses try-with-resources|
-|Manual `close()` call|Automatic `close()` call|
-|More boilerplate|Cleaner code|
-|Manual null checks may be needed|No manual null check for declared resources|
-|More complicated exception handling|Supports suppressed exceptions automatically|
+| Before Java 7                       | Try-with-resources                           |
+| ----------------------------------- | -------------------------------------------- |
+| Commonly used try-finally           | Uses try-with-resources                      |
+| Manual `close()` call               | Automatic `close()` call                     |
+| More boilerplate                    | Cleaner code                                 |
+| Manual null checks may be needed    | No manual null check for declared resources  |
+| More complicated exception handling | Supports suppressed exceptions automatically |
