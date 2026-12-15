@@ -250,3 +250,102 @@ Essential
 7. Suppressed exceptions can be retrieved using `getSuppressed()`.
     
 8. Resource closing happens before the associated `catch` and `finally` blocks execute.
+
+
+
+
+
+
+
+
+
+
+
+
+## **15. Best practices**
+
+When writing production Java applications:
+
+1. Catch specific exceptions instead of catching generic `Exception` everywhere.
+    
+2. Never leave catch blocks empty.
+    
+3. Don't use exceptions for ordinary control flow.
+    
+4. Preserve the original exception when wrapping it in another exception.
+    
+5. Use try-with-resources for files, database connections, and other closeable resources.
+    
+6. Don't unnecessarily catch `Error`.
+    
+7. Provide meaningful exception messages.
+    
+8. Create custom exceptions when they communicate meaningful application-specific failures.
+    
+9. Avoid returning from `finally`.
+    
+10. Log exceptions with sufficient context without exposing sensitive information.
+    
+
+## **16. Complete exception-handling summary**
+
+**Your interview revision sheet**
+
+|Concept|Remember|
+|---|---|
+|`Throwable`|Root of exceptions and errors|
+|Checked exception|Must catch or declare|
+|Unchecked exception|No compulsory handling|
+|`Error`|Serious JVM/system-level problem|
+|`try`|Contains potentially failing code|
+|`catch`|Handles matching exceptions|
+|`finally`|Cleanup code|
+|`throw`|Explicitly throws an exception|
+|`throws`|Declares possible propagation|
+|Propagation|Exception travels up call stack|
+|Custom exception|Application-specific exception|
+|Try-with-resources|Automatically closes resources|
+|Suppressed exception|Additional exception during cleanup|
+
+## **17. Interview questions**
+
+These are the questions I'd expect you to prepare thoroughly:
+
+**Fundamentals**
+
+1. What is an exception?
+    
+2. Explain the Java exception hierarchy.
+    
+3. Difference between checked and unchecked exceptions?
+    
+4. Difference between Exception and Error?
+    
+5. Difference between compile-time errors and runtime exceptions?
+    
+
+**Try-catch**  
+6. Can we have multiple catch blocks?  
+7. What happens when the first statement in a try block throws an exception?  
+8. Can we write try without catch?  
+9. Can we write catch without try?  
+10. What is multi-catch?  
+11. Why should child exceptions come before parent exceptions?
+
+**Finally**  
+12. What is the purpose of finally?  
+13. Does finally always execute?  
+14. What happens if try contains a return statement?  
+15. What happens if finally also contains return?  
+16. Can finally throw an exception?
+
+**Advanced**  
+17. Difference between throw and throws?  
+18. Explain exception propagation.  
+19. How do you create custom exceptions?  
+20. What is try-with-resources?  
+21. What is AutoCloseable?  
+22. What are suppressed exceptions?  
+23. Explain exception handling in method overriding.  
+24. Can main() declare throws IOException?  
+25. What happens when an exception occurs inside a catch block?

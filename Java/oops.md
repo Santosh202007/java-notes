@@ -14966,6 +14966,7 @@ Error message: _overridden method does not throw Exception_.
 - **`static` methods** are hidden, not overridden, and **`private` methods** aren't inherited, so this rule doesn't apply to either.
 - **Overriding can remove `throws` entirely**, but the child cannot add one the parent didn't have (for checked exceptions).
 
+
 #### Quick memory trick
 
 Think of the parent's `throws` clause as a **promise to the caller**. The child can keep the promise, narrow it, or drop it, but it cannot break it.
@@ -14978,6 +14979,69 @@ Think of the parent's `throws` clause as a **promise to the caller**. The child 
 - **Multiple exceptions in `throws`:** `void f() throws IOException, SQLException` (comma-separated). Your table mentions it, but a one-line example would help.
 - **Custom exceptions:** add a second constructor `(String message, Throwable cause)` for exception chaining, and mention `serialVersionUID`.
 - **Rethrowing and wrapping:** catching a checked exception and throwing it as a `RuntimeException`. This is a very common real-world pattern.
+
+
+
+
+#### Note
+
+
+Suppose the parent class declares a checked exception:
+
+```
+class Parent {
+
+    void display() throws IOException {
+        System.out.println("Parent");
+    }
+}
+```
+
+The child class overrides it:
+
+```
+class Child extends Parent {
+
+    @Override
+    void display() throws IOException {
+        System.out.println("Child");
+    }
+}
+```
+
+This is valid.
+
+But the child cannot declare a broader checked exception:
+
+```
+class Child extends Parent {
+
+    @Override
+    void display() throws Exception { // Compilation error
+        System.out.println("Child");
+    }
+}
+```
+
+Why?
+
+Because code using a `Parent` reference should not suddenly be exposed to a broader checked exception merely because the runtime object is a `Child`.
+
+Rules:
+
+|Parent method|Overriding child method|
+|---|---|
+|No checked exception|Cannot introduce a new checked exception|
+|`throws IOException`|Can declare `IOException`|
+|`throws IOException`|Can declare a subclass of `IOException`|
+|`throws IOException`|Cannot declare broader `Exception`|
+|Any checked exception|Can omit the throws declaration|
+
+Unchecked exceptions are not restricted by this checked-exception rule.
+
+
+
+
 
 ## Custom exceptions
 
@@ -15712,3 +15776,125 @@ Unlike `printStackTrace()`, this method gives you the stack trace elements so yo
 
 
 ## Interview questions
+
+### **A. Can we write try without catch?**
+
+Yes, if you provide `finally`.
+
+```
+try {
+    System.out.println("Try");
+}
+finally {
+    System.out.println("Finally");
+}
+```
+
+### **B. Can we write catch without try?**
+
+No.
+
+A catch block must be associated with a try block.
+
+### **C. Can we write multiple catch blocks?**
+
+Yes. Only the first matching catch block executes.
+
+### **D. Can we write multiple finally blocks for one try?**
+
+No. A try statement can have at most one finally block.
+
+### **E. Can we throw an exception from finally?**
+
+Yes.
+
+```
+try {
+    System.out.println("Try");
+}
+finally {
+    throw new RuntimeException("Error in finally");
+}
+```
+
+The exception propagates to the caller.
+
+Be careful: an exception thrown from `finally` can replace an exception already being propagated from `try` or `catch`.
+
+### **F. Can we have nested try-catch?**
+
+Yes.
+
+```
+try {
+    try {
+        int a = 10 / 0;
+    }
+    catch (ArithmeticException e) {
+        System.out.println("Inner catch");
+    }
+}
+catch (Exception e) {
+    System.out.println("Outer catch");
+}
+```
+
+Output:
+
+```
+Inner catch
+```
+
+The inner catch handles the exception, so it doesn't propagate to the outer catch.
+
+### **G. Can we use** `throws` **with main()?**
+
+Yes!
+
+```
+import java.io.*;
+
+public class Main {
+
+    public static void main(String[] args) throws IOException {
+
+        FileReader file = new FileReader("data.txt");
+
+    }
+}
+```
+
+The JVM invokes `main()`. If a checked exception escapes from `main`, it remains uncaught and is reported by the JVM's uncaught-exception mechanism.
+
+`throws IOException` does not handle the exception. It simply declares it.
+
+### **H. What if an exception occurs inside a catch block?**
+
+It is not handled by another catch block belonging to the same try statement.
+
+```
+try {
+    int a = 10 / 0;
+}
+catch (ArithmeticException e) {
+
+    int b = 10 / 0; // New exception
+}
+```
+
+The second exception propagates outward unless another enclosing try-catch handles it.
+
+### **I. Can we catch** `Throwable`**?**
+
+Technically yes:
+
+```
+try {
+    // Code
+}
+catch (Throwable t) {
+    // Handle
+}
+```
+
+But generally avoid catching `Throwable`, because it also catches `Error` subclasses, which usually should not be handled like normal application exceptions
