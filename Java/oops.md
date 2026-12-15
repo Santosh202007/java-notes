@@ -15898,3 +15898,5 @@ catch (Throwable t) {
 ```
 
 But generally avoid catching `Throwable`, because it also catches `Error` subclasses, which usually should not be handled like normal application exceptions
+
+
