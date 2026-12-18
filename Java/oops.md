@@ -13566,6 +13566,7 @@ In Java, **all exceptions and errors originate from the** `Throwable` **class**,
        +-- InterruptedException
 ```
 
+
 ### **1. Throwable**
 
 `Throwable` is the superclass of all classes that can be thrown using the `throw` keyword and caught using `catch`.
